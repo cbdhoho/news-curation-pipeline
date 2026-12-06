@@ -1,0 +1,165 @@
+{
+  "result": "PASS",
+  "started_at_utc": "2026-11-13T03:10:04.328703+00:00",
+  "run_id": "202611130310043e2a",
+  "steps": {
+    "compose up (postgres)": "PASS",
+    "compose up (kafka)": "PASS",
+    "compose up (flink)": "PASS"
+  },
+  "checks": [
+    {
+      "requirement": "공통",
+      "check": "단위 테스트",
+      "result": "PASS",
+      "detail": "01_unit_tests.txt 확인"
+    },
+    {
+      "requirement": "F705",
+      "check": "Python 의존성 설치 (requirements.txt)",
+      "result": "PASS",
+      "detail": "02_install.txt 확인"
+    },
+    {
+      "requirement": "F705",
+      "check": "Kafka·Flink·PostgreSQL 컨테이너 기동",
+      "result": "PASS",
+      "detail": "03_docker_up.txt 확인"
+    },
+    {
+      "requirement": "F705",
+      "check": "DB 비밀번호를 .env 값으로 동기화",
+      "result": "PASS",
+      "detail": "ALTER ROLE"
+    },
+    {
+      "requirement": "F705",
+      "check": "PostgreSQL 접속",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "requirement": "F705",
+      "check": "Kafka 접속 및 토픽 존재 ['news-articles', 'user-events']",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "requirement": "F705",
+      "check": "Flink Job 2개 RUNNING (뉴스·이벤트)",
+      "result": "PASS",
+      "detail": "{'news-article-pipeline': 'RUNNING', 'user-event-pipeline': 'RUNNING'}"
+    },
+    {
+      "requirement": "F701",
+      "check": "공통 JSON 3건을 토픽에 전송",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "requirement": "F702",
+      "check": "Flink가 새 메시지를 수신해 DB까지 전달 (3행)",
+      "result": "PASS",
+      "detail": "rows=3 (제한 240초). Flink Job 상태와 taskmanager 로그 확인"
+    },
+    {
+      "requirement": "F703",
+      "check": "카테고리·키워드·임베딩(1536차원)·식별값 저장",
+      "result": "PASS",
+      "detail": "[{'category': 'IT·과학', 'keywords': '[\"반도체\", \"수출\", \"사상\", \"최대\", \"AI\"]', 'embedding_dims': 1536, 'enrich_status': 'fallback'}, {'category': '정치', 'keywords': '[\"election\", \"law\", \"Parliament\", \"debates\", \"202611130310043e2a\"]', 'embedding_dims': 1536, 'enrich_status': 'fallback'}, {'category': '스포츠', 'keywords': '[\"우승\", \"프로야구\", \"한국시리즈\", \"202611130310043e2a\", \"감독\"]', 'embedding_dims': 1536, 'enrich_status': 'fallback'}]"
+    },
+    {
+      "requirement": "F703",
+      "check": "본문 정제 (HTML 태그 제거)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "requirement": "F704",
+      "check": "반복 입력 후 행 수 유지 (3행), seen_count=2",
+      "result": "PASS",
+      "detail": "[('1', 2), ('2', 2), ('3', 2)]"
+    },
+    {
+      "requirement": "F704",
+      "check": "반복 입력은 내용 갱신으로 치지 않음 (updated_at 유지)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "requirement": "F704",
+      "check": "변경 입력 후 행 수 유지, 제목·updated_at 갱신, 최초 수집 시각 유지",
+      "result": "PASS",
+      "detail": "{'title': 'AI 반도체 수출 사상 최대 (정정) 202611130310043e2a', 'seen_count': '3', 'collected_at': '2026-11-13 03:10:41+00:00', 'updated_at': '2026-11-13 03:20:41+00:00'}"
+    },
+    {
+      "requirement": "F702",
+      "check": "파싱 실패·구조 불일치 메시지를 stream_error 에 분리 기록",
+      "result": "PASS",
+      "detail": "[('parse', 'JSON_PARSE_ERROR'), ('parse', 'MISSING_FIELD'), ('parse', 'NOT_JSON_OBJECT'), ('validate', 'EMPTY_FIELD')]"
+    },
+    {
+      "requirement": "F703",
+      "check": "필드 누락·시각 형식 오류를 검증 단계에서 분리 기록",
+      "result": "PASS",
+      "detail": "[('parse', 'JSON_PARSE_ERROR'), ('parse', 'MISSING_FIELD'), ('parse', 'NOT_JSON_OBJECT'), ('validate', 'EMPTY_FIELD')]"
+    },
+    {
+      "requirement": "F702",
+      "check": "오류 메시지 이후에도 정상 메시지 처리 계속 (4행)",
+      "result": "PASS",
+      "detail": "rows=4"
+    },
+    {
+      "requirement": "F701",
+      "check": "토픽 메시지의 필수 필드·시각 형식(UTC ISO 8601)·key=URL",
+      "result": "PASS",
+      "detail": "checked=8"
+    },
+    {
+      "requirement": "F706",
+      "check": "이벤트 6건을 별도 토픽에 전송",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "requirement": "F706",
+      "check": "user_event 에 3건 저장 (같은 event_id 는 한 번만)",
+      "result": "PASS",
+      "detail": "[('verify-202611130310043e2a-1', 'view', '2e2176bf515e3eb15b466418d017222c84da5ef967ab0937076d20d54915231f'), ('verify-202611130310043e2a-2', 'like', '2e2176bf515e3eb15b466418d017222c84da5ef967ab0937076d20d54915231f'), ('verify-202611130310043e2a-3', 'search', None)]"
+    },
+    {
+      "requirement": "F706",
+      "check": "이벤트 오류를 토픽별로 분리 기록",
+      "result": "PASS",
+      "detail": "[('parse', 'JSON_PARSE_ERROR'), ('validate', 'INVALID_EVENT_TYPE')]"
+    },
+    {
+      "requirement": "F706",
+      "check": "뉴스 흐름과 섞이지 않고 두 Job 모두 RUNNING",
+      "result": "PASS",
+      "detail": "{'news-article-pipeline': 'RUNNING', 'user-event-pipeline': 'RUNNING'}"
+    },
+    {
+      "requirement": "F701",
+      "check": "실제 RSS 수집분을 Kafka로 전송",
+      "result": "PASS",
+      "detail": "sent=84"
+    },
+    {
+      "requirement": "F705",
+      "check": "실제 기사가 Flink를 거쳐 DB에 도달 (수집원별 1건 이상)",
+      "result": "PASS",
+      "detail": "[('경향신문', 50), ('BBC News', 33)]"
+    },
+    {
+      "requirement": "F704",
+      "check": "전체 테이블에 중복 URL 없음",
+      "result": "PASS",
+      "detail": "0"
+    }
+  ],
+  "notes": [
+    "검증용 데이터 삭제: news_article 4행, stream_error 6행, user_event 3행"
+  ]
+}

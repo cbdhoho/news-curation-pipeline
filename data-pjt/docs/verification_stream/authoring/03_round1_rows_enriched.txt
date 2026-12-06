@@ -1,0 +1,20 @@
+# 1회차에 저장된 기사(enrich_status=pending)가 새 경로로 다시 들어왔을 때: 행을 늘리지 않고 같은 행에서 가공된다.
+$ python -m producer.kafka_producer --once --feed-file tests/fixtures/sample_feed.xml --source 경향신문 --output-file round1.jsonl
+WARNING news_producer 항목 건너뜀 source=경향신문 item=4 reason=원문 URL 누락 또는 http(s) 형식 오류
+INFO    news_producer 전송 결과 {"source": "경향신문", "feed_url": "file:///…/tests/fixtures/sample_feed.xml", "topic": "news-articles", "fetched_count": 4, "sent_count": 3, "skipped_count": 1, "failed_count": 0, "status": "partial", "error_message": null}
+$ python -m producer.kafka_producer --once --feed-file tests/fixtures/sample_feed_updated.xml --source 경향신문 --output-file round1.jsonl
+INFO    news_producer 전송 결과 {"source": "경향신문", "feed_url": "file:///…/tests/fixtures/sample_feed_updated.xml", "topic": "news-articles", "fetched_count": 1, "sent_count": 1, "skipped_count": 0, "failed_count": 0, "status": "success", "error_message": null}
+$ python -m consumer.flink_job --pipeline news --input-file round1.jsonl
+[news-articles] reenriched action=new category=IT·과학 status=fallback keywords=["AI", "기사", "요약"] url=https://example.com/news/1?id=1
+[news-articles] reenriched action=new category=미분류 status=fallback keywords=["경제", "기사"] url=https://example.com/news/2
+[news-articles] reenriched action=new category=미분류 status=fallback keywords=["발행", "시각", "기사", "NULL", "저장"] url=https://example.com/news/3
+[news-articles] updated action=changed category=IT·과학 status=fallback keywords=["AI", "수정", "정정된", "기사", "요약"] url=https://example.com/news/1?id=1
+
+$ SELECT …
+ id |         title          | source_category | category | enrich_status | seen_count | content_was_updated 
+----+------------------------+-----------------+----------+---------------+------------+---------------------
+  1 | AI 뉴스 첫 번째 (수정) | 기술            | IT·과학  | fallback      |          3 | t
+  2 | 경제 뉴스 두 번째      |                 | 미분류   | fallback      |          2 | f
+  3 | 발행 시각이 없는 기사  |                 | 미분류   | fallback      |          2 | f
+(3 rows)
+

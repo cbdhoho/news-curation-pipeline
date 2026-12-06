@@ -1,0 +1,183 @@
+# 정상 실행: 예제 기사 3일치(날짜마다 40건)를 넣고 세 날짜를 차례로 처리
+# 환경: Airflow 2.10.5 (airflow dags test), PySpark 3.5.4 standalone(master 1, worker 1), PostgreSQL 16
+# 2026-11-27 은 실행 기준 날짜. 처리 날짜는 그 전날이거나 --conf 의 target_date
+
+$ python scripts/seed_batch_sample.py --dates 2026-11-24,2026-11-25,2026-11-26
+2026-11-24: 예제 40건 중 새로 넣은 행 40건
+2026-11-25: 예제 40건 중 새로 넣은 행 40건
+2026-11-26: 예제 40건 중 새로 넣은 행 40건
+날짜별 입력 조회값 (예제 + 실제 수집분, 수집 시각 기준):
+  2026-11-24 [2026-11-24T00:00:00+09:00, 2026-11-25T00:00:00+09:00) 입력 40건: 경제 8, 정치 7, 스포츠 6, IT·과학 5, 국제 5, 문화·생활 5, 미분류 3, 연예 1
+  2026-11-25 [2026-11-25T00:00:00+09:00, 2026-11-26T00:00:00+09:00) 입력 40건: 문화·생활 11, 정치 10, 국제 4, 사회 4, IT·과학 3, 미분류 3, 스포츠 2, 연예 2, 경제 1
+  2026-11-26 [2026-11-26T00:00:00+09:00, 2026-11-27T00:00:00+09:00) 입력 40건: 스포츠 8, IT·과학 7, 사회 6, 문화·생활 5, 경제 4, 국제 3, 미분류 3, 정치 3, 연예 1
+
+## 처리 날짜 2026-11-26 (target_date 생략 → 실행 기준 날짜의 전날). 전체 작업 로그
+$ airflow dags test daily_news_report 2026-11-27 
+[daily_news_report] run_id=manual__2026-11-27T00:00:00+09:00 run_type=manual run_basis=2026-11-26T15:00:00+00:00
+[daily_news_report] target_date=2026-11-26 (run_basis - 1 day) window=[2026-11-26T00:00:00+09:00, 2026-11-27T00:00:00+09:00) utc=[2026-11-25T15:00:00Z, 2026-11-26T15:00:00Z)
+Marking task as SUCCESS. dag_id=daily_news_report, task_id=resolve_window, run_id=manual__2026-11-27T00:00:00+09:00
+[daily_news_report] input table=news_article time_column=collected_at window=[2026-11-26T00:00:00+09:00, 2026-11-27T00:00:00+09:00) row_count=40 distinct_urls=40 first=2026-11-26T00:00:00+09:00 last=2026-11-26T23:59:59+09:00 window_closed=True
+Marking task as SUCCESS. dag_id=daily_news_report, task_id=check_input, run_id=manual__2026-11-27T00:00:00+09:00
+Spark-Submit cmd: spark-submit --master spark://127.0.0.1:7077 --conf spark.sql.session.timeZone=Asia/Seoul --conf spark.ui.showConsoleProgress=false --conf spark.sql.shuffle.partitions=4 --conf spark.driver.host=127.0.0.1 --conf spark.driver.bindAddress=0.0.0.0 --executor-memory 1g --driver-memory 1g --name daily_news_report_2026-11-26 batch/dags/scripts/spark_daily_report.py --target-date 2026-11-26 --staging-dir batch/output/_staging/daily/dt=2026-11-26/manual__2026-11-27T00_00_00_09_00 --run-id manual__2026-11-27T00:00:00+09:00 --expected-count 40
+[daily-report] target_date=2026-11-26 timezone=Asia/Seoul window=[2026-11-26T00:00:00+09:00, 2026-11-27T00:00:00+09:00) time_column=collected_at
+[daily-report] input=jdbc:postgresql://127.0.0.1:5433/news table=news_article staging=batch/output/_staging/daily/dt=2026-11-26/manual__2026-11-27T00_00_00_09_00
+[daily-report] status=OK input_rows=40 articles=40 duplicates_dropped=0 category_sum=40 source_sum=40
+[daily-report] category 스포츠=8 share=0.2000
+[daily-report] category IT·과학=7 share=0.1750
+[daily-report] category 사회=6 share=0.1500
+[daily-report] category 문화·생활=5 share=0.1250
+[daily-report] category 경제=4 share=0.1000
+[daily-report] category 국제=3 share=0.0750
+[daily-report] category 미분류=3 share=0.0750
+[daily-report] category 정치=3 share=0.0750
+[daily-report] category 연예=1 share=0.0250
+[daily-report] keyword 리그=5
+[daily-report] keyword 올림픽=5
+[daily-report] keyword 감독=4
+[daily-report] keyword 건강=4
+[daily-report] keyword 야구=4
+[daily-report] keyword 우승=4
+[daily-report] keyword 환율=4
+[daily-report] keyword 교육=3
+[daily-report] keyword 교통=3
+[daily-report] keyword 금리=3
+[daily-report] keyword 날씨=3
+[daily-report] keyword 노동=3
+[daily-report] keyword 대통령=3
+[daily-report] keyword 로봇=3
+[daily-report] keyword 반도체=3
+[daily-report] precheck_row_count=40 matches_precheck=True
+[daily-report] metrics_hash=5563ec7a0ea0cb9f54235a99144f53b58783067c462bda3afe2813d2cef540b2 files=['category_counts.csv', 'keyword_counts.csv', 'metrics.json', 'source_counts.csv']
+Marking task as SUCCESS. dag_id=daily_news_report, task_id=spark_aggregate, run_id=manual__2026-11-27T00:00:00+09:00
+[daily_news_report] target_date=2026-11-26 status=OK precheck_rows=40 spark_rows=40 articles=40 category_sum=40 source_sum=40 metrics_hash=5563ec7a0ea0cb9f54235a99144f53b58783067c462bda3afe2813d2cef540b2
+Marking task as SUCCESS. dag_id=daily_news_report, task_id=validate_metrics, run_id=manual__2026-11-27T00:00:00+09:00
+[daily_news_report] pdf=batch/output/_staging/daily/dt=2026-11-26/manual__2026-11-27T00_00_00_09_00/daily_report_20261126.pdf bytes=90828 sha256=d0255618f7fd38290b0ef912e13ca0317234538c61c1fb8c7fed5c414c8e81aa
+Marking task as SUCCESS. dag_id=daily_news_report, task_id=render_report, run_id=manual__2026-11-27T00:00:00+09:00
+[daily_news_report] action=created final_dir=batch/output/daily/dt=2026-11-26 status=OK metrics_hash=5563ec7a0ea0cb9f54235a99144f53b58783067c462bda3afe2813d2cef540b2 previous_metrics_hash=None
+[daily_news_report] file category_counts.csv sha256=ff8992d78cfd114a05fa86534cf13640969e71bc0337a801754e14ada2668091
+[daily_news_report] file daily_report_20261126.pdf sha256=d0255618f7fd38290b0ef912e13ca0317234538c61c1fb8c7fed5c414c8e81aa
+[daily_news_report] file keyword_counts.csv sha256=d67c32542cfd0cc6e00356329f6951712dd7da74ade8f657fb3d912d5d4fff38
+[daily_news_report] file metrics.json sha256=fa4079343a0ea9de514ffd866847e80784ef8ea9e6d51a60095e32feb51a9083
+[daily_news_report] file source_counts.csv sha256=7ae75095cc029542401d4ab9c7facfa106784cad0ee1335f152621c7e0ceaec8
+Marking task as SUCCESS. dag_id=daily_news_report, task_id=publish_result, run_id=manual__2026-11-27T00:00:00+09:00
+[daily_news_report] compare base_date=2026-11-26 days=7
+Marking task as SUCCESS. dag_id=daily_news_report, task_id=compare_gate, run_id=manual__2026-11-27T00:00:00+09:00
+Spark-Submit cmd: spark-submit --master spark://127.0.0.1:7077 --conf spark.sql.session.timeZone=Asia/Seoul --conf spark.ui.showConsoleProgress=false --conf spark.sql.shuffle.partitions=4 --conf spark.driver.host=127.0.0.1 --conf spark.driver.bindAddress=0.0.0.0 --executor-memory 1g --driver-memory 1g --name news_period_comparison_2026-11-26 batch/dags/scripts/spark_period_compare.py --base-date 2026-11-26 --days 7 --staging-dir batch/output/_staging/comparison/dt=2026-11-26/manual__2026-11-27T00_00_00_09_00 --run-id manual__2026-11-27T00:00:00+09:00
+[period-compare] base_date=2026-11-26 period=2026-11-20~2026-11-26 days=7 root=batch/output
+[period-compare] date=2026-11-20 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-21 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-22 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-23 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-24 result=MISSING report_count=None db_count=40 matches_db=None
+[period-compare] date=2026-11-25 result=MISSING report_count=None db_count=40 matches_db=None
+[period-compare] date=2026-11-26 result=OK report_count=40 db_count=40 matches_db=True
+[period-compare] status=INSUFFICIENT base=40 previous_day=None delta=None prev_avg=None delta_vs_avg=None
+[period-compare] mismatched_dates=[] missing_dates=['2026-11-20', '2026-11-21', '2026-11-22', '2026-11-23', '2026-11-24', '2026-11-25']
+[period-compare] metrics_hash=00b2e5e17b5fb9d8cbe739a2ff6f1b22f6f2f59e2eae8b38a0b0fec821f3e839 files=['category_by_date.csv', 'comparison.json', 'keyword_trend.csv']
+Marking task as SUCCESS. dag_id=daily_news_report, task_id=spark_period_compare, run_id=manual__2026-11-27T00:00:00+09:00
+[daily_news_report] date=2026-11-20 result=MISSING report_count=None db_count=0 matches_db=None
+[daily_news_report] date=2026-11-21 result=MISSING report_count=None db_count=0 matches_db=None
+[daily_news_report] date=2026-11-22 result=MISSING report_count=None db_count=0 matches_db=None
+[daily_news_report] date=2026-11-23 result=MISSING report_count=None db_count=0 matches_db=None
+[daily_news_report] date=2026-11-24 result=MISSING report_count=None db_count=40 matches_db=None
+[daily_news_report] date=2026-11-25 result=MISSING report_count=None db_count=40 matches_db=None
+[daily_news_report] date=2026-11-26 result=OK report_count=40 db_count=40 matches_db=True
+[daily_news_report] action=created final_dir=batch/output/comparison/dt=2026-11-26 status=INSUFFICIENT commentary=rule GMS_API_KEY 가 없어 규칙 기반 해설만 사용
+Marking task as SUCCESS. dag_id=daily_news_report, task_id=publish_comparison, run_id=manual__2026-11-27T00:00:00+09:00
+DagRun Finished: dag_id=daily_news_report, execution_date=2026-11-26 15:00:00+00:00, run_id=manual__2026-11-27T00:00:00+09:00, state=success
+
+## 처리 날짜 2026-11-24, 2026-11-25 (target_date 지정). 주요 줄만
+$ airflow dags test daily_news_report 2026-11-27 --conf '{"target_date": "2026-11-24"}'
+[daily_news_report] target_date=2026-11-24 (conf.target_date) window=[2026-11-24T00:00:00+09:00, 2026-11-25T00:00:00+09:00) utc=[2026-11-23T15:00:00Z, 2026-11-24T15:00:00Z)
+[daily_news_report] input table=news_article time_column=collected_at window=[2026-11-24T00:00:00+09:00, 2026-11-25T00:00:00+09:00) row_count=40 distinct_urls=40 first=2026-11-24T00:00:00+09:00 last=2026-11-24T23:59:59+09:00 window_closed=True
+[daily-report] target_date=2026-11-24 timezone=Asia/Seoul window=[2026-11-24T00:00:00+09:00, 2026-11-25T00:00:00+09:00) time_column=collected_at
+[daily-report] status=OK input_rows=40 articles=40 duplicates_dropped=0 category_sum=40 source_sum=40
+[daily-report] precheck_row_count=40 matches_precheck=True
+[daily_news_report] target_date=2026-11-24 status=OK precheck_rows=40 spark_rows=40 articles=40 category_sum=40 source_sum=40 metrics_hash=dab4ef20dc278a6257c120de1c609cbe5af774a3f11beaf9b469002aad47e3cf
+[daily_news_report] action=created final_dir=batch/output/daily/dt=2026-11-24 status=OK metrics_hash=dab4ef20dc278a6257c120de1c609cbe5af774a3f11beaf9b469002aad47e3cf previous_metrics_hash=None
+[daily_news_report] file daily_report_20261124.pdf sha256=36865d0c2d61dbf54fd0e8f6670117274a13c91c7c09a12e665a97f2582f1501
+[period-compare] date=2026-11-18 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-19 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-20 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-21 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-22 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-23 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-24 result=OK report_count=40 db_count=40 matches_db=True
+[period-compare] status=INSUFFICIENT base=40 previous_day=None delta=None prev_avg=None delta_vs_avg=None
+[period-compare] mismatched_dates=[] missing_dates=['2026-11-18', '2026-11-19', '2026-11-20', '2026-11-21', '2026-11-22', '2026-11-23']
+[daily_news_report] action=created final_dir=batch/output/comparison/dt=2026-11-24 status=INSUFFICIENT commentary=rule GMS_API_KEY 가 없어 규칙 기반 해설만 사용
+DagRun Finished: dag_id=daily_news_report, execution_date=2026-11-26 15:00:00+00:00, run_id=manual__2026-11-27T00:00:00+09:00, state=success
+$ airflow dags test daily_news_report 2026-11-27 --conf '{"target_date": "2026-11-25"}'
+[daily_news_report] target_date=2026-11-25 (conf.target_date) window=[2026-11-25T00:00:00+09:00, 2026-11-26T00:00:00+09:00) utc=[2026-11-24T15:00:00Z, 2026-11-25T15:00:00Z)
+[daily_news_report] input table=news_article time_column=collected_at window=[2026-11-25T00:00:00+09:00, 2026-11-26T00:00:00+09:00) row_count=40 distinct_urls=40 first=2026-11-25T00:00:00+09:00 last=2026-11-25T23:59:59+09:00 window_closed=True
+[daily-report] target_date=2026-11-25 timezone=Asia/Seoul window=[2026-11-25T00:00:00+09:00, 2026-11-26T00:00:00+09:00) time_column=collected_at
+[daily-report] status=OK input_rows=40 articles=40 duplicates_dropped=0 category_sum=40 source_sum=40
+[daily-report] precheck_row_count=40 matches_precheck=True
+[daily_news_report] target_date=2026-11-25 status=OK precheck_rows=40 spark_rows=40 articles=40 category_sum=40 source_sum=40 metrics_hash=ca9a68502b9823bb413baa1f3a634f0f78a414f38e8784ade9a284a86fd50067
+[daily_news_report] action=created final_dir=batch/output/daily/dt=2026-11-25 status=OK metrics_hash=ca9a68502b9823bb413baa1f3a634f0f78a414f38e8784ade9a284a86fd50067 previous_metrics_hash=None
+[daily_news_report] file daily_report_20261125.pdf sha256=dc94ea535d91e35aa9db871c93d59631442023c288ce9a0a41779eb8d0f7cbf5
+[period-compare] date=2026-11-19 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-20 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-21 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-22 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-23 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-24 result=OK report_count=40 db_count=40 matches_db=True
+[period-compare] date=2026-11-25 result=OK report_count=40 db_count=40 matches_db=True
+[period-compare] status=OK base=40 previous_day=40 delta=0 prev_avg=40.0 delta_vs_avg=0.0
+[period-compare] mismatched_dates=[] missing_dates=['2026-11-19', '2026-11-20', '2026-11-21', '2026-11-22', '2026-11-23']
+[daily_news_report] action=created final_dir=batch/output/comparison/dt=2026-11-25 status=OK commentary=rule GMS_API_KEY 가 없어 규칙 기반 해설만 사용
+DagRun Finished: dag_id=daily_news_report, execution_date=2026-11-26 15:00:00+00:00, run_id=manual__2026-11-27T00:00:00+09:00, state=success
+## 세 날짜가 모두 있는 상태에서 2026-11-26 을 다시 실행 → 기간 비교가 3일을 비교
+$ airflow dags test daily_news_report 2026-11-27 
+[daily_news_report] target_date=2026-11-26 (run_basis - 1 day) window=[2026-11-26T00:00:00+09:00, 2026-11-27T00:00:00+09:00) utc=[2026-11-25T15:00:00Z, 2026-11-26T15:00:00Z)
+[daily_news_report] input table=news_article time_column=collected_at window=[2026-11-26T00:00:00+09:00, 2026-11-27T00:00:00+09:00) row_count=40 distinct_urls=40 first=2026-11-26T00:00:00+09:00 last=2026-11-26T23:59:59+09:00 window_closed=True
+[daily-report] target_date=2026-11-26 timezone=Asia/Seoul window=[2026-11-26T00:00:00+09:00, 2026-11-27T00:00:00+09:00) time_column=collected_at
+[daily-report] status=OK input_rows=40 articles=40 duplicates_dropped=0 category_sum=40 source_sum=40
+[daily-report] precheck_row_count=40 matches_precheck=True
+[daily_news_report] target_date=2026-11-26 status=OK precheck_rows=40 spark_rows=40 articles=40 category_sum=40 source_sum=40 metrics_hash=5563ec7a0ea0cb9f54235a99144f53b58783067c462bda3afe2813d2cef540b2
+[daily_news_report] action=replaced_same final_dir=batch/output/daily/dt=2026-11-26 status=OK metrics_hash=5563ec7a0ea0cb9f54235a99144f53b58783067c462bda3afe2813d2cef540b2 previous_metrics_hash=5563ec7a0ea0cb9f54235a99144f53b58783067c462bda3afe2813d2cef540b2
+[daily_news_report] file daily_report_20261126.pdf sha256=d0255618f7fd38290b0ef912e13ca0317234538c61c1fb8c7fed5c414c8e81aa
+[period-compare] date=2026-11-20 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-21 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-22 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-23 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-24 result=OK report_count=40 db_count=40 matches_db=True
+[period-compare] date=2026-11-25 result=OK report_count=40 db_count=40 matches_db=True
+[period-compare] date=2026-11-26 result=OK report_count=40 db_count=40 matches_db=True
+[period-compare] status=OK base=40 previous_day=40 delta=0 prev_avg=40.0 delta_vs_avg=0.0
+[period-compare] mismatched_dates=[] missing_dates=['2026-11-20', '2026-11-21', '2026-11-22', '2026-11-23']
+[daily_news_report] action=replaced_changed final_dir=batch/output/comparison/dt=2026-11-26 status=OK commentary=rule GMS_API_KEY 가 없어 규칙 기반 해설만 사용
+DagRun Finished: dag_id=daily_news_report, execution_date=2026-11-26 15:00:00+00:00, run_id=manual__2026-11-27T00:00:00+09:00, state=success
+## 결과 파일
+batch/output/comparison/_runs.jsonl
+batch/output/comparison/dt=2026-11-24/category_by_date.csv
+batch/output/comparison/dt=2026-11-24/commentary.json
+batch/output/comparison/dt=2026-11-24/comparison.json
+batch/output/comparison/dt=2026-11-24/keyword_trend.csv
+batch/output/comparison/dt=2026-11-24/period_comparison_20261124.pdf
+batch/output/comparison/dt=2026-11-25/category_by_date.csv
+batch/output/comparison/dt=2026-11-25/commentary.json
+batch/output/comparison/dt=2026-11-25/comparison.json
+batch/output/comparison/dt=2026-11-25/keyword_trend.csv
+batch/output/comparison/dt=2026-11-25/period_comparison_20261125.pdf
+batch/output/comparison/dt=2026-11-26/category_by_date.csv
+batch/output/comparison/dt=2026-11-26/commentary.json
+batch/output/comparison/dt=2026-11-26/comparison.json
+batch/output/comparison/dt=2026-11-26/keyword_trend.csv
+batch/output/comparison/dt=2026-11-26/period_comparison_20261126.pdf
+batch/output/daily/_runs.jsonl
+batch/output/daily/dt=2026-11-24/category_counts.csv
+batch/output/daily/dt=2026-11-24/daily_report_20261124.pdf
+batch/output/daily/dt=2026-11-24/keyword_counts.csv
+batch/output/daily/dt=2026-11-24/metrics.json
+batch/output/daily/dt=2026-11-24/source_counts.csv
+batch/output/daily/dt=2026-11-25/category_counts.csv
+batch/output/daily/dt=2026-11-25/daily_report_20261125.pdf
+batch/output/daily/dt=2026-11-25/keyword_counts.csv
+batch/output/daily/dt=2026-11-25/metrics.json
+batch/output/daily/dt=2026-11-25/source_counts.csv
+batch/output/daily/dt=2026-11-26/category_counts.csv
+batch/output/daily/dt=2026-11-26/daily_report_20261126.pdf
+batch/output/daily/dt=2026-11-26/keyword_counts.csv
+batch/output/daily/dt=2026-11-26/metrics.json
+batch/output/daily/dt=2026-11-26/source_counts.csv

@@ -1,0 +1,8 @@
+$ C:\Users\user\AppData\Local\Programs\Python\Python312\python.exe -m producer.collector --interval 2 --max-cycles 2
+exit=0
+2026-11-06 13:34:41,504 INFO    news_collector 뉴스 수집 시작 sources=['경향신문', 'BBC News'] interval=2s once=False
+2026-11-06 13:34:41,844 INFO    news_collector 수집 결과 {"source": "경향신문", "feed_url": "https://www.khan.co.kr/rss/rssdata/total_news.xml", "fetched_count": 50, "inserted_count": 50, "updated_count": 0, "unchanged_count": 0, "skipped_count": 0, "failed_count": 0, "status": "success", "error_message": null}
+2026-11-06 13:34:42,069 INFO    news_collector 수집 결과 {"source": "BBC News", "feed_url": "https://feeds.bbci.co.uk/news/rss.xml", "fetched_count": 35, "inserted_count": 35, "updated_count": 0, "unchanged_count": 0, "skipped_count": 0, "failed_count": 0, "status": "success", "error_message": null}
+2026-11-06 13:34:42,069 INFO    news_collector 다음 수집까지 1.4초 대기 (회차=1)
+2026-11-06 13:34:43,760 INFO    news_collector 수집 결과 {"source": "경향신문", "feed_url": "https://www.khan.co.kr/rss/rssdata/total_news.xml", "fetched_count": 50, "inserted_count": 0, "updated_count": 0, "unchanged_count": 50, "skipped_count": 0, "failed_count": 0, "status": "success", "error_message": null}
+2026-11-06 13:34:43,998 INFO    news_collector 수집 결과 {"source": "BBC News", "feed_url": "https://feeds.bbci.co.uk/news/rss.xml", "fetched_count": 35, "inserted_count": 0, "updated_count": 0, "unchanged_count": 35, "skipped_count": 0, "failed_count": 0, "status": "success", "error_message": null}

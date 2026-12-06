@@ -1,0 +1,30 @@
+# 오류: 입력 DB 에 접속할 수 없을 때 (POSTGRES_PORT 를 닫힌 포트로 바꿔 재현)
+
+## 1) Airflow: check_input 에서 실패하고 뒤 작업은 실행되지 않음. 최종 경로의 이전 결과는 그대로
+$ sha256sum batch/output/daily/dt=2026-11-26/metrics.json   # 실행 전
+1268efb15d0a6839fc7484f200069d1a33fbfa75657e783676a4a97b2f932197  batch/output/daily/dt=2026-11-26/metrics.json
+$ POSTGRES_PORT=5999 airflow dags test daily_news_report 2026-11-27
+[daily_news_report] run_id=manual__2026-11-27T00:00:00+09:00 run_type=manual run_basis=2026-11-26T15:00:00+00:00
+[daily_news_report] target_date=2026-11-26 (run_basis - 1 day) window=[2026-11-26T00:00:00+09:00, 2026-11-27T00:00:00+09:00) utc=[2026-11-25T15:00:00Z, 2026-11-26T15:00:00Z)
+Marking task as SUCCESS. dag_id=daily_news_report, task_id=resolve_window, run_id=manual__2026-11-27T00:00:00+09:00
+psycopg2.OperationalError: connection to server at "127.0.0.1", port 5999 failed: Connection refused
+Task failed with exception
+Marking task as FAILED. dag_id=daily_news_report, task_id=check_input, run_id=manual__2026-11-27T00:00:00+09:00
+DagRun Finished: dag_id=daily_news_report, execution_date=2026-11-26 15:00:00+00:00, run_id=manual__2026-11-27T00:00:00+09:00, state=failed
+$ sha256sum batch/output/daily/dt=2026-11-26/metrics.json   # 실행 후 (같아야 함)
+1268efb15d0a6839fc7484f200069d1a33fbfa75657e783676a4a97b2f932197  batch/output/daily/dt=2026-11-26/metrics.json
+$ ls batch/output/_staging
+ls: cannot access 'batch/output/_staging': No such file or directory
+
+(airflow dags test 는 재시도를 기다리지 않는다. 스케줄러가 실행할 때는 BATCH_RETRY_DELAY_MINUTES 간격으로 BATCH_RETRIES 회 재시도한다)
+
+## 2) Spark: JDBC 접속 실패 시 spark-submit 이 0 이 아닌 값으로 끝나고 임시 결과를 쓰지 않음
+$ POSTGRES_PORT=5999 spark-submit --master "local[1]" batch/dags/scripts/spark_daily_report.py --target-date 2026-11-26 --staging-dir batch/output/_staging/daily/dt=2026-11-26/fail
+exit code: 1
+[daily-report] target_date=2026-11-26 timezone=Asia/Seoul window=[2026-11-26T00:00:00+09:00, 2026-11-27T00:00:00+09:00) time_column=collected_at
+[daily-report] input=jdbc:postgresql://127.0.0.1:5999/news table=news_article staging=batch/output/_staging/daily/dt=2026-11-26/fail
+: org.postgresql.util.PSQLException: Connection to 127.0.0.1:5999 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+$ ls batch/output/_staging
+ls: cannot access 'batch/output/_staging': No such file or directory
+
+## 3) 대조 실패·저장 실패: tests/test_batch_store.py 의 test_incomplete_staging_does_not_touch_previous_result 등 (01_unit_tests.txt)

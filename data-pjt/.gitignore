@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+logs/*
+!logs/.gitkeep
+artifacts/*
+!artifacts/.gitkeep
+batch/output/*
+!batch/output/.gitkeep
+batch/logs/*
+!batch/logs/.gitkeep
+.DS_Store

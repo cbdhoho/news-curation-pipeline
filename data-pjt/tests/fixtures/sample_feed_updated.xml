@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>업데이트 테스트</title>
+  <item>
+    <title>AI 뉴스 첫 번째 (수정)</title>
+    <link>https://example.com/news/1?id=1&amp;utm_campaign=again</link>
+    <description><![CDATA[<p>정정된 첫 기사 요약입니다.</p>]]></description>
+    <author>기자 A</author><category>기술</category>
+    <pubDate>Fri, 06 Nov 2026 08:15:00 +0900</pubDate>
+  </item>
+</channel></rss>

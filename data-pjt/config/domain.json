@@ -1,0 +1,49 @@
+{
+  "_comment": "도메인 의존 설정. 서비스 주제를 바꿀 때는 코드 대신 이 파일(분야·사전·프롬프트·이벤트 종류)을 먼저 수정한다.",
+  "news": {
+    "categories": ["정치", "경제", "사회", "국제", "IT·과학", "문화·생활", "스포츠", "연예"],
+    "default_category": "미분류",
+    "keyword_count": 5,
+    "prompt_content_chars": 1200,
+    "embedding_content_chars": 2000,
+    "category_aliases": {
+      "정치": ["정치", "politics", "uk politics", "us politics", "국회", "정당", "선거", "election"],
+      "경제": ["경제", "business", "economy", "금융", "증권", "부동산", "산업", "markets", "money"],
+      "사회": ["사회", "society", "사건", "사고", "교육", "노동", "환경", "법조", "uk", "england", "education"],
+      "국제": ["국제", "world", "international", "세계", "europe", "asia", "africa", "middle east", "us & canada", "latin america"],
+      "IT·과학": ["it", "과학", "기술", "technology", "tech", "science", "science & environment", "ai", "인공지능", "모바일", "게임"],
+      "문화·생활": ["문화", "생활", "라이프", "culture", "life", "여행", "건강", "health", "책", "음식", "travel", "오피니언", "opinion", "arts"],
+      "스포츠": ["스포츠", "sport", "sports", "축구", "야구", "농구", "배구", "골프", "football", "cricket", "tennis"],
+      "연예": ["연예", "entertainment", "entertainment & arts", "방송", "영화", "음악", "tv", "film", "music"]
+    },
+    "category_keywords": {
+      "정치": ["대통령", "국회", "의원", "여당", "야당", "총리", "장관", "정부", "선거", "탄핵", "외교부", "민주당", "국민의힘", "president", "parliament", "minister", "election", "government", "senate", "congress", "labour", "tory", "white house"],
+      "경제": ["금리", "주가", "증시", "환율", "물가", "수출", "실적", "투자", "은행", "부동산", "코스피", "기업", "매출", "관세", "stocks", "inflation", "economy", "market", "bank", "tariff", "shares", "investor", "salary", "salaries"],
+      "사회": ["경찰", "검찰", "법원", "재판", "사고", "화재", "학교", "교육", "노조", "파업", "복지", "의료", "병원", "police", "court", "trial", "guilty", "sentence", "school", "strike", "nhs", "prison"],
+      "국제": ["미국", "중국", "일본", "러시아", "우크라이나", "유럽", "이스라엘", "유엔", "트럼프", "ukraine", "russia", "china", "israel", "gaza", "nato", "war", "ceasefire"],
+      "IT·과학": ["인공지능", "반도체", "스마트폰", "소프트웨어", "데이터", "로봇", "우주", "연구", "과학", "플랫폼", "클라우드", "ai", "tech", "software", "chip", "robot", "space", "nasa", "scientists", "cyber"],
+      "문화·생활": ["전시", "공연", "문학", "도서", "여행", "날씨", "건강", "요리", "축제", "미술", "book", "museum", "weather", "travel", "health", "festival", "art"],
+      "스포츠": ["경기", "우승", "감독", "선수", "리그", "올림픽", "월드컵", "축구", "야구", "match", "league", "cup", "coach", "olympic", "football", "goal", "championship"],
+      "연예": ["배우", "가수", "드라마", "영화", "아이돌", "앨범", "콘서트", "예능", "actor", "singer", "film", "album", "tv show", "celebrity", "netflix"]
+    },
+    "stopwords": [
+      "기자", "뉴스", "오늘", "이번", "지난", "관련", "대한", "통해", "위해", "있다", "했다", "한다", "이라고", "라고", "것으로", "밝혔다", "말했다", "전했다", "따르면", "가운데", "이날", "때문", "경우", "대해", "모두", "다시", "이후", "최근", "올해", "지난해", "우리", "그리고", "하지만", "또한", "에서", "으로", "까지", "부터", "무단", "전재", "배포", "금지", "있는", "없는", "하는", "위한", "대한", "같은", "많은", "번째", "첫", "이번", "관련해",
+      "the", "and", "for", "that", "with", "from", "this", "have", "has", "had", "was", "were", "are", "will", "would", "said", "says", "say", "after", "over", "into", "than", "more", "been", "their", "they", "his", "her", "its", "who", "what", "when", "where", "which", "about", "amid", "also", "new", "news", "bbc", "not", "but", "could", "should", "told"
+    ],
+    "boilerplate_patterns": [
+      "(?:무단\\s*전재(?:\\s*및|[,·])?\\s*재배포\\s*금지\\.?)",
+      "(?:저작권자\\s*[ⓒ©(c)]+[^.]{0,40})",
+      "(?:[ⓒ©]\\s*[^.]{0,40}(?:All rights reserved\\.?|무단[^.]{0,20}금지\\.?))",
+      "(?:[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,})",
+      "(?:▶[^▶]{0,80}(?:바로가기|구독|제보)[^▶]{0,20})"
+    ],
+    "prompt": {
+      "system": "너는 뉴스 큐레이션 서비스의 기사 분류기다. 반드시 JSON 객체 하나만 출력한다.",
+      "user_template": "다음 뉴스 기사를 읽고 분류하라.\n\n규칙:\n1. category는 반드시 다음 목록 중 정확히 하나: {categories}\n2. keywords는 기사의 핵심 명사(구) {keyword_count}개 이내의 배열. 기사에 쓰인 언어로 쓰고, 일반적인 단어(뉴스, 기자 등)는 제외한다.\n3. 출력 형식: {{\"category\": \"...\", \"keywords\": [\"...\"]}}\n\n제목: {title}\n수집원 분야: {source_category}\n본문: {content}"
+    }
+  },
+  "events": {
+    "event_types": ["view", "click", "like", "bookmark", "share", "search"],
+    "article_optional_types": ["search"]
+  }
+}

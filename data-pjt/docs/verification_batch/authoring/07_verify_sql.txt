@@ -1,0 +1,105 @@
+# 입력 조회값(SQL)과 결과 파일 대조 — 처리 날짜 2026-11-26
+
+$ psql -U newsuser -d news -v target_date=2026-11-26 < postgres/verify_batch.sql
+처리 날짜: 2026-11-26
+1. 입력 행 수 (metrics.json 의 input.row_count, Airflow check_input 로그의 row_count 와 같아야 함)
+ input_rows | distinct_urls | first_collected_kst | last_collected_kst  
+------------+---------------+---------------------+---------------------
+         50 |            50 | 2026-11-26 00:00:00 | 2026-11-26 23:59:59
+(1 row)
+
+2. 분야별 기사 수 (category_counts.csv 와 같아야 함. 빈 분야는 미분류로 센다)
+ category  | article_count 
+-----------+---------------
+ 사회      |            11
+ 스포츠    |             9
+ IT·과학   |             8
+ 문화·생활 |             6
+ 국제      |             5
+ 경제      |             4
+ 미분류    |             3
+ 정치      |             3
+ 연예      |             1
+(9 rows)
+
+3. 수집원별 · 가공 상태별 기사 수 (source_counts.csv, metrics.json 의 enrich_status_counts)
+    source    | article_count 
+--------------+---------------
+ batch-sample |            50
+(1 row)
+
+ enrich_status | article_count 
+---------------+---------------
+ fallback      |            50
+(1 row)
+
+4. 반복 키워드 상위 15개 (keyword_counts.csv 의 앞부분과 같아야 함. 기사마다 한 번, 2건 이상)
+  keyword  | article_count 
+-----------+---------------
+ 교통      |             6
+ 리그      |             6
+ 의료      |             6
+ 건강      |             5
+ 교육      |             5
+ 복지      |             5
+ 올림픽    |             5
+ 우승      |             5
+ 감독      |             4
+ 노동      |             4
+ 무역 협상 |             4
+ 야구      |             4
+ 축구      |             4
+ 환율      |             4
+ 금리      |             3
+(15 rows)
+
+5. 최근 7일의 날짜별 입력 행 수 (기간 비교 리포트의 "DB 조회 건수" 열과 같아야 함)
+     dt     | input_rows 
+------------+------------
+ 2026-11-24 |         40
+ 2026-11-25 |         45
+ 2026-11-26 |         50
+(3 rows)
+
+6. 기간 경계 확인: 처리 날짜의 첫 행·마지막 행과 바로 앞뒤 행
+    position    | id |    collected_kst    |                   title                   
+----------------+----+---------------------+-------------------------------------------
+ 기간 직전      | 42 | 2026-11-25 23:59:59 | [배치 검증] 2026-11-25 사회 예제 기사 00
+ 기간 첫 행     | 81 | 2026-11-26 00:00:00 | [배치 검증] 2026-11-26 스포츠 예제 기사 0
+ 기간 마지막 행 | 82 | 2026-11-26 23:59:59 | [배치 검증] 2026-11-26 스포츠 예제 기사 0
+(3 rows)
+
+
+$ cat batch/output/daily/dt=2026-11-26/category_counts.csv
+category,article_count,share
+사회,11,0.2200
+스포츠,9,0.1800
+IT·과학,8,0.1600
+문화·생활,6,0.1200
+국제,5,0.1000
+경제,4,0.0800
+미분류,3,0.0600
+정치,3,0.0600
+연예,1,0.0200
+
+$ head -16 batch/output/daily/dt=2026-11-26/keyword_counts.csv
+keyword,article_count
+교통,6
+리그,6
+의료,6
+건강,5
+교육,5
+복지,5
+올림픽,5
+우승,5
+감독,4
+노동,4
+무역 협상,4
+야구,4
+축구,4
+환율,4
+금리,3
+
+$ cat batch/output/daily/dt=2026-11-26/source_counts.csv
+source,article_count
+batch-sample,50

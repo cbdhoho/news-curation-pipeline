@@ -1,0 +1,45 @@
+# 시작 상태: 1회차 스키마의 DB (기사 3행). Flink 연산자가 시작하면서 7회차 스키마를 적용한다.
+# GMS 키 없음 → 기본값 가공(status=fallback).
+$ python -m consumer.flink_job --pipeline all --input-file tests/fixtures/sample_messages.jsonl --event-input-file tests/fixtures/sample_events.jsonl
+[user-events] inserted event_id=evt-sample-0001 user=user-001 type=view
+[user-events] inserted event_id=evt-sample-0002 user=user-001 type=like
+[user-events] inserted event_id=evt-sample-0003 user=user-002 type=click
+[user-events] inserted event_id=evt-sample-0004 user=user-002 type=search
+[user-events] duplicate event_id=evt-sample-0001 user=user-001 type=view
+[user-events] error recorded stage=validate code=INVALID_EVENT_TYPE detail=event_type: 'purchase' (허용: view, click, like, bookmark, share, search)
+[user-events] error recorded stage=parse code=JSON_PARSE_ERROR detail=JSON 파싱 실패: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+[user-events] error recorded stage=validate code=MISSING_ARTICLE_URL detail=article_url: view 이벤트에 필요함
+[news-articles] inserted action=new category=IT·과학 status=fallback keywords=["반도체", "수출", "사상", "최대", "AI"] url=https://example.com/stream/1
+[news-articles] inserted action=new category=정치 status=fallback keywords=["Parliament", "election", "law", "debates", "government"] url=https://example.com/stream/2
+[news-articles] inserted action=new category=미분류 status=fallback keywords=["발행", "시각", "기사", "NULL", "저장"] url=https://example.com/stream/3
+[news-articles] unchanged action=unchanged url=https://example.com/stream/1
+[news-articles] updated action=changed category=IT·과학 status=fallback keywords=["반도체", "수출", "사상", "최대", "AI"] url=https://example.com/stream/1
+[news-articles] error recorded stage=parse code=JSON_PARSE_ERROR detail=JSON 파싱 실패: Expecting value: line 1 column 1 (char 0)
+[news-articles] error recorded stage=parse code=NOT_JSON_OBJECT detail=최상위가 JSON 객체가 아님: list
+[news-articles] error recorded stage=parse code=MISSING_FIELD detail=필수 키 누락: article_id, url, content, source, published_at, collected_at
+[news-articles] error recorded stage=validate code=EMPTY_FIELD detail=title: 정제 후 내용이 비어 있음; published_at: ISO 8601(예: 2026-11-13T01:25:48Z) 형식이 아니거나 시간대가 없음
+[news-articles] error recorded stage=validate code=ARTICLE_ID_MISMATCH detail=article_id: url의 sha256과 일치하지 않음
+[news-articles] error recorded stage=parse code=UNSUPPORTED_SCHEMA_VERSION detail=지원하지 않는 schema_version: 2 (지원: 1)
+
+# 같은 입력을 한 번 더 (재처리): 행이 늘지 않고, 이미 처리한 것보다 먼저 수집된 버전은 stale 로 걸러진다.
+$ python -m consumer.flink_job --pipeline news --input-file tests/fixtures/sample_messages.jsonl
+[news-articles] error recorded stage=parse code=JSON_PARSE_ERROR detail=JSON 파싱 실패: Expecting value: line 1 column 1 (char 0)
+[news-articles] error recorded stage=parse code=NOT_JSON_OBJECT detail=최상위가 JSON 객체가 아님: list
+[news-articles] error recorded stage=parse code=MISSING_FIELD detail=필수 키 누락: article_id, url, content, source, published_at, collected_at
+[news-articles] error recorded stage=validate code=EMPTY_FIELD detail=title: 정제 후 내용이 비어 있음; published_at: ISO 8601(예: 2026-11-13T01:25:48Z) 형식이 아니거나 시간대가 없음
+[news-articles] error recorded stage=validate code=ARTICLE_ID_MISMATCH detail=article_id: url의 sha256과 일치하지 않음
+[news-articles] error recorded stage=parse code=UNSUPPORTED_SCHEMA_VERSION detail=지원하지 않는 schema_version: 2 (지원: 1)
+[news-articles] stale action=stale url=https://example.com/stream/1
+[news-articles] unchanged action=unchanged url=https://example.com/stream/2
+[news-articles] unchanged action=unchanged url=https://example.com/stream/3
+[news-articles] stale action=stale url=https://example.com/stream/1
+[news-articles] unchanged action=unchanged url=https://example.com/stream/1
+
+$ SELECT …  (재처리 뒤에도 3행, seen_count 그대로)
+ id |              title               | category |                          keywords                          | enrich_status | seen_count 
+----+----------------------------------+----------+------------------------------------------------------------+---------------+------------
+  4 | AI 반도체 수출 사상 최대 (정정)  | IT·과학  | ["반도체", "수출", "사상", "최대", "AI"]                   | fallback      |          3
+  5 | Parliament debates new election  | 정치     | ["Parliament", "election", "law", "debates", "government"] | fallback      |          1
+  6 | 발행 시각이 없는 기사            | 미분류   | ["발행", "시각", "기사", "NULL", "저장"]                   | fallback      |          1
+(3 rows)
+

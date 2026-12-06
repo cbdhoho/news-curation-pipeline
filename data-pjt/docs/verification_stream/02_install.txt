@@ -1,0 +1,7 @@
+$ C:\Users\user\AppData\Local\Programs\Python\Python312\python.exe -m pip install -r requirements.txt
+exit=0
+Requirement already satisfied: psycopg2-binary==2.9.10 in C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\site-packages (from -r requirements.txt (line 3)) (2.9.10)
+Requirement already satisfied: kafka-python==3.0.13 in C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\site-packages (from -r requirements.txt (line 4)) (3.0.13)
+
+[notice] A new release of pip is available: 26.2.1 -> 26.3
+[notice] To update, run: python.exe -m pip install --upgrade pip

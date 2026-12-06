@@ -1,0 +1,33 @@
+# compose 파일 해석 확인 (컨테이너는 띄우지 않음)
+
+$ docker compose -f docker-compose-airflow-spark.yml config --services
+airflow-db
+airflow-init
+airflow-webserver
+spark-master
+spark-worker
+airflow-scheduler
+
+$ docker compose -f docker-compose-airflow-spark.yml config   # 주요 값
+airflow-scheduler AIRFLOW_CONN_SPARK_DEFAULT={"conn_type": "spark", "host": "spark://spark-master:7077"}
+airflow-scheduler SPARK_DRIVER_HOST=airflow-scheduler
+airflow-scheduler POSTGRES_HOST=postgres
+airflow-scheduler POSTGRES_PORT=5432
+airflow-scheduler BATCH_OUTPUT_DIR=/opt/airflow/output
+airflow-scheduler BATCH_DOMAIN_CONFIG=/opt/pipeline/config/domain.json
+airflow-scheduler AIRFLOW__CORE__EXECUTOR=LocalExecutor
+airflow-scheduler AIRFLOW__CORE__DEFAULT_TIMEZONE=Asia/Seoul
+airflow-scheduler volumes: ['/opt/airflow/dags', '/opt/airflow/logs', '/opt/airflow/output', '/opt/pipeline/config', '/opt/airflow/tests']
+airflow-webserver ports: [('8080', 8080)]
+spark-master command: /home/airflow/spark/bin/spark-class org.apache.spark.deploy.master.Master --host spark-master --port 7077 --webui-port 8080
+spark-master ports: [('8082', 8080)]
+spark-worker command: /home/airflow/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077 --cores 2 --memory 2g --webui-port 8081 --work-dir /tmp/spark-work
+spark-worker volumes: ['/opt/airflow/output']
+image: ['data-pjt-batch:airflow2.10-spark3.5', 'postgres:16-alpine']
+network: {'name': 'de_net', 'external': True}
+
+$ SPARK_MASTER_URL=local[2] docker compose -f docker-compose-airflow-spark.yml config | grep AIRFLOW_CONN_SPARK_DEFAULT
+      AIRFLOW_CONN_SPARK_DEFAULT: '{"conn_type": "spark", "host": "local[2]"}'
+
+$ (AIRFLOW_ADMIN_PASSWORD 가 없을 때) docker compose -f docker-compose-airflow-spark.yml config
+error while interpolating services.airflow-init.environment._AIRFLOW_WWW_USER_PASSWORD: required variable AIRFLOW_ADMIN_PASSWORD is missing a value: Set AIRFLOW_ADMIN_PASSWORD in .env

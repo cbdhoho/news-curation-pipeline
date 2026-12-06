@@ -1,0 +1,51 @@
+# PostgreSQL 실행 환경 (1회차부터 공용). 7회차부터 Kafka·Flink 컨테이너와 통신하기 위해
+# 공용 외부 네트워크(de_net)에 붙는다.
+#
+#   docker network create de_net                                   # 최초 1회 (이미 있으면 생략)
+#   docker compose -f docker-compose-postgres.yml up -d            # PostgreSQL만 기동
+#
+# collector(1회차의 RSS → DB 직접 저장)는 legacy 프로필로 옮겼다. 7회차 흐름
+# (Producer → Kafka → Flink → DB)과 동시에 돌리면 같은 행을 서로 덮어쓰므로 함께 실행하지 않는다.
+#   docker compose -f docker-compose-postgres.yml --profile legacy up -d --build
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-news}
+      POSTGRES_USER: ${POSTGRES_USER:-newsuser}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/01-news-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  collector:
+    profiles: ["legacy"]
+    build:
+      context: .
+      dockerfile: producer/Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+    volumes:
+      - ./logs:/app/logs
+    command: ["python", "-m", "producer.collector"]
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
+networks:
+  default:
+    name: ${DOCKER_NETWORK:-de_net}
+    external: true

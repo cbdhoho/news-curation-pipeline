@@ -1,0 +1,21 @@
+# 예약 회차의 처리 날짜: backfill 로 예약 실행과 같은 경로(run_type 이 manual 이 아님)를 실행
+# 일정 0 1 * * * (Asia/Seoul). 2026-11-26 01:00 KST 에 끝나는 회차 → 처리 날짜 2026-11-25
+
+$ airflow dags backfill daily_news_report -s 2026-11-25 -e 2026-11-26        (Spark local[2])
+[backfill progress] | finished run 1 of 1 | tasks waiting: 0 | succeeded: 9 | running: 0 | failed: 0 | skipped: 0 | deadlocked: 0 | not ready: 0
+Backfill done for DAG <DAG: daily_news_report>. Exiting.
+
+## 작업 로그: resolve_window
+[daily_news_report] run_id=backfill__2026-11-24T16:00:00+00:00 run_type=backfill run_basis=2026-11-25T16:00:00+00:00
+[daily_news_report] target_date=2026-11-25 (run_basis - 1 day) window=[2026-11-25T00:00:00+09:00, 2026-11-26T00:00:00+09:00) utc=[2026-11-24T15:00:00Z, 2026-11-25T15:00:00Z)
+## 작업 로그: check_input
+[daily_news_report] input table=news_article time_column=collected_at window=[2026-11-25T00:00:00+09:00, 2026-11-26T00:00:00+09:00) row_count=45 distinct_urls=45 first=2026-11-25T00:00:00+09:00 last=2026-11-25T23:59:59+09:00 window_closed=True
+## 작업 로그: validate_metrics
+[daily_news_report] target_date=2026-11-25 status=OK precheck_rows=45 spark_rows=45 articles=45 category_sum=45 source_sum=45 metrics_hash=0def3659d256d57351b431bb4b4dbdc323d54fd12c6bff0656089d27cf47e518
+## 작업 로그: publish_result
+[daily_news_report] action=replaced_same final_dir=batch/output/daily/dt=2026-11-25 status=OK metrics_hash=0def3659d256d57351b431bb4b4dbdc323d54fd12c6bff0656089d27cf47e518 previous_metrics_hash=0def3659d256d57351b431bb4b4dbdc323d54fd12c6bff0656089d27cf47e518
+[daily_news_report] file category_counts.csv sha256=5c5e7d2a49f3320ebdd7a753d44289f82923fd9f8cdc43db7cac7094ed271693
+[daily_news_report] file daily_report_20261125.pdf sha256=6a3b78592d4e68493e4007106f7b726368085ff16f2457b0a2aa291dd2b4e1f2
+[daily_news_report] file keyword_counts.csv sha256=1f1c80ba58c2e72975f9de557872dd4262c5af62edc82e317b426389e02314af
+[daily_news_report] file metrics.json sha256=9b252c44830b85c81a6fe2c760c76c12b6219f61e46ef133fe4376b4495bd63c
+[daily_news_report] file source_counts.csv sha256=708bfec1c63d15617f719d28a5c01f1a7a9fd3a1e7ea6e41302d5f20203aaa9f

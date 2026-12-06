@@ -1,0 +1,140 @@
+# 재실행: 같은 날짜(2026-11-26)를 다시 처리
+
+## 1) 입력이 그대로일 때 → action=replaced_same, metrics_hash 와 PDF sha256 이 이전과 같음
+$ airflow dags test daily_news_report 2026-11-27 
+[daily_news_report] target_date=2026-11-26 (run_basis - 1 day) window=[2026-11-26T00:00:00+09:00, 2026-11-27T00:00:00+09:00) utc=[2026-11-25T15:00:00Z, 2026-11-26T15:00:00Z)
+[daily_news_report] input table=news_article time_column=collected_at window=[2026-11-26T00:00:00+09:00, 2026-11-27T00:00:00+09:00) row_count=40 distinct_urls=40 first=2026-11-26T00:00:00+09:00 last=2026-11-26T23:59:59+09:00 window_closed=True
+[daily-report] target_date=2026-11-26 timezone=Asia/Seoul window=[2026-11-26T00:00:00+09:00, 2026-11-27T00:00:00+09:00) time_column=collected_at
+[daily-report] status=OK input_rows=40 articles=40 duplicates_dropped=0 category_sum=40 source_sum=40
+[daily-report] precheck_row_count=40 matches_precheck=True
+[daily_news_report] target_date=2026-11-26 status=OK precheck_rows=40 spark_rows=40 articles=40 category_sum=40 source_sum=40 metrics_hash=5563ec7a0ea0cb9f54235a99144f53b58783067c462bda3afe2813d2cef540b2
+[daily_news_report] action=replaced_same final_dir=batch/output/daily/dt=2026-11-26 status=OK metrics_hash=5563ec7a0ea0cb9f54235a99144f53b58783067c462bda3afe2813d2cef540b2 previous_metrics_hash=5563ec7a0ea0cb9f54235a99144f53b58783067c462bda3afe2813d2cef540b2
+[daily_news_report] file daily_report_20261126.pdf sha256=d0255618f7fd38290b0ef912e13ca0317234538c61c1fb8c7fed5c414c8e81aa
+[period-compare] date=2026-11-20 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-21 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-22 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-23 result=EMPTY report_count=0 db_count=0 matches_db=True
+[period-compare] date=2026-11-24 result=OK report_count=40 db_count=40 matches_db=True
+[period-compare] date=2026-11-25 result=OK report_count=40 db_count=40 matches_db=True
+[period-compare] date=2026-11-26 result=OK report_count=40 db_count=40 matches_db=True
+[period-compare] status=OK base=40 previous_day=40 delta=0 prev_avg=26.67 delta_vs_avg=13.33
+[period-compare] mismatched_dates=[] missing_dates=['2026-11-20', '2026-11-21', '2026-11-22']
+[daily_news_report] action=replaced_changed final_dir=batch/output/comparison/dt=2026-11-26 status=OK commentary=rule GMS_API_KEY 가 없어 규칙 기반 해설만 사용
+DagRun Finished: dag_id=daily_news_report, execution_date=2026-11-26 15:00:00+00:00, run_id=manual__2026-11-27T00:00:00+09:00, state=success
+## 2) 입력이 바뀐 뒤(예제 10건 추가) → action=replaced_changed
+$ python scripts/seed_batch_sample.py --dates 2026-11-26 --per-day 50
+2026-11-26: 예제 50건 중 새로 넣은 행 10건
+날짜별 입력 조회값 (예제 + 실제 수집분, 수집 시각 기준):
+  2026-11-26 [2026-11-26T00:00:00+09:00, 2026-11-27T00:00:00+09:00) 입력 50건: 사회 11, 스포츠 9, IT·과학 8, 문화·생활 6, 국제 5, 경제 4, 미분류 3, 정치 3, 연예 1
+
+$ airflow dags test daily_news_report 2026-11-27 
+[daily_news_report] target_date=2026-11-26 (run_basis - 1 day) window=[2026-11-26T00:00:00+09:00, 2026-11-27T00:00:00+09:00) utc=[2026-11-25T15:00:00Z, 2026-11-26T15:00:00Z)
+[daily_news_report] input table=news_article time_column=collected_at window=[2026-11-26T00:00:00+09:00, 2026-11-27T00:00:00+09:00) row_count=50 distinct_urls=50 first=2026-11-26T00:00:00+09:00 last=2026-11-26T23:59:59+09:00 window_closed=True
+[daily-report] target_date=2026-11-26 timezone=Asia/Seoul window=[2026-11-26T00:00:00+09:00, 2026-11-27T00:00:00+09:00) time_column=collected_at
+[daily-report] status=OK input_rows=50 articles=50 duplicates_dropped=0 category_sum=50 source_sum=50
+[daily-report] precheck_row_count=50 matches_precheck=True
+[daily_news_report] target_date=2026-11-26 status=OK precheck_rows=50 spark_rows=50 articles=50 category_sum=50 source_sum=50 metrics_hash=5723e3acfcdc0259194a58d2d340a363e57f859460b2919a404d5692953c1171
+[daily_news_report] action=replaced_changed final_dir=batch/output/daily/dt=2026-11-26 status=OK metrics_hash=5723e3acfcdc0259194a58d2d340a363e57f859460b2919a404d5692953c1171 previous_metrics_hash=5563ec7a0ea0cb9f54235a99144f53b58783067c462bda3afe2813d2cef540b2
+[daily_news_report] file daily_report_20261126.pdf sha256=f5cd21fbec035c6669bfe35f7e5cfe30fa32e5b703e5372e9d63af1a392ce66e
+[period-compare] date=2026-11-20 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-21 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-22 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-23 result=EMPTY report_count=0 db_count=0 matches_db=True
+[period-compare] date=2026-11-24 result=OK report_count=40 db_count=40 matches_db=True
+[period-compare] date=2026-11-25 result=OK report_count=40 db_count=40 matches_db=True
+[period-compare] date=2026-11-26 result=OK report_count=50 db_count=50 matches_db=True
+[period-compare] status=OK base=50 previous_day=40 delta=10 prev_avg=26.67 delta_vs_avg=23.33
+[period-compare] mismatched_dates=[] missing_dates=['2026-11-20', '2026-11-21', '2026-11-22']
+[daily_news_report] action=replaced_changed final_dir=batch/output/comparison/dt=2026-11-26 status=OK commentary=rule GMS_API_KEY 가 없어 규칙 기반 해설만 사용
+DagRun Finished: dag_id=daily_news_report, execution_date=2026-11-26 15:00:00+00:00, run_id=manual__2026-11-27T00:00:00+09:00, state=success
+## 3) 이미 결과가 있는 날짜(2026-11-25)에 기사 5건이 늦게 들어온 경우 → 기간 비교가 불일치 날짜를 표시
+$ python scripts/seed_batch_sample.py --dates 2026-11-25 --per-day 45
+2026-11-25: 예제 45건 중 새로 넣은 행 5건
+날짜별 입력 조회값 (예제 + 실제 수집분, 수집 시각 기준):
+  2026-11-25 [2026-11-25T00:00:00+09:00, 2026-11-26T00:00:00+09:00) 입력 45건: 문화·생활 15, 정치 10, 국제 4, 사회 4, IT·과학 3, 미분류 3, 연예 3, 스포츠 2, 경제 1
+
+$ airflow dags test daily_news_report 2026-11-27 
+[daily_news_report] target_date=2026-11-26 (run_basis - 1 day) window=[2026-11-26T00:00:00+09:00, 2026-11-27T00:00:00+09:00) utc=[2026-11-25T15:00:00Z, 2026-11-26T15:00:00Z)
+[daily_news_report] input table=news_article time_column=collected_at window=[2026-11-26T00:00:00+09:00, 2026-11-27T00:00:00+09:00) row_count=50 distinct_urls=50 first=2026-11-26T00:00:00+09:00 last=2026-11-26T23:59:59+09:00 window_closed=True
+[daily-report] target_date=2026-11-26 timezone=Asia/Seoul window=[2026-11-26T00:00:00+09:00, 2026-11-27T00:00:00+09:00) time_column=collected_at
+[daily-report] status=OK input_rows=50 articles=50 duplicates_dropped=0 category_sum=50 source_sum=50
+[daily-report] precheck_row_count=50 matches_precheck=True
+[daily_news_report] target_date=2026-11-26 status=OK precheck_rows=50 spark_rows=50 articles=50 category_sum=50 source_sum=50 metrics_hash=5723e3acfcdc0259194a58d2d340a363e57f859460b2919a404d5692953c1171
+[daily_news_report] action=replaced_same final_dir=batch/output/daily/dt=2026-11-26 status=OK metrics_hash=5723e3acfcdc0259194a58d2d340a363e57f859460b2919a404d5692953c1171 previous_metrics_hash=5723e3acfcdc0259194a58d2d340a363e57f859460b2919a404d5692953c1171
+[daily_news_report] file daily_report_20261126.pdf sha256=f5cd21fbec035c6669bfe35f7e5cfe30fa32e5b703e5372e9d63af1a392ce66e
+[period-compare] date=2026-11-20 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-21 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-22 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-23 result=EMPTY report_count=0 db_count=0 matches_db=True
+[period-compare] date=2026-11-24 result=OK report_count=40 db_count=40 matches_db=True
+[period-compare] date=2026-11-25 result=OK report_count=40 db_count=45 matches_db=False
+[period-compare] date=2026-11-26 result=OK report_count=50 db_count=50 matches_db=True
+[period-compare] status=OK base=50 previous_day=40 delta=10 prev_avg=26.67 delta_vs_avg=23.33
+[period-compare] mismatched_dates=['2026-11-25'] missing_dates=['2026-11-20', '2026-11-21', '2026-11-22']
+[daily_news_report] action=replaced_changed final_dir=batch/output/comparison/dt=2026-11-26 status=OK commentary=rule GMS_API_KEY 가 없어 규칙 기반 해설만 사용
+DagRun Finished: dag_id=daily_news_report, execution_date=2026-11-26 15:00:00+00:00, run_id=manual__2026-11-27T00:00:00+09:00, state=success
+## 4) 표시된 날짜(2026-11-25)를 다시 실행한 뒤 → 모든 날짜 일치
+$ airflow dags test daily_news_report 2026-11-27 --conf '{"target_date": "2026-11-25"}'
+[daily_news_report] target_date=2026-11-25 (conf.target_date) window=[2026-11-25T00:00:00+09:00, 2026-11-26T00:00:00+09:00) utc=[2026-11-24T15:00:00Z, 2026-11-25T15:00:00Z)
+[daily_news_report] input table=news_article time_column=collected_at window=[2026-11-25T00:00:00+09:00, 2026-11-26T00:00:00+09:00) row_count=45 distinct_urls=45 first=2026-11-25T00:00:00+09:00 last=2026-11-25T23:59:59+09:00 window_closed=True
+[daily-report] target_date=2026-11-25 timezone=Asia/Seoul window=[2026-11-25T00:00:00+09:00, 2026-11-26T00:00:00+09:00) time_column=collected_at
+[daily-report] status=OK input_rows=45 articles=45 duplicates_dropped=0 category_sum=45 source_sum=45
+[daily-report] precheck_row_count=45 matches_precheck=True
+[daily_news_report] target_date=2026-11-25 status=OK precheck_rows=45 spark_rows=45 articles=45 category_sum=45 source_sum=45 metrics_hash=0def3659d256d57351b431bb4b4dbdc323d54fd12c6bff0656089d27cf47e518
+[daily_news_report] action=replaced_changed final_dir=batch/output/daily/dt=2026-11-25 status=OK metrics_hash=0def3659d256d57351b431bb4b4dbdc323d54fd12c6bff0656089d27cf47e518 previous_metrics_hash=ca9a68502b9823bb413baa1f3a634f0f78a414f38e8784ade9a284a86fd50067
+[daily_news_report] file daily_report_20261125.pdf sha256=6a3b78592d4e68493e4007106f7b726368085ff16f2457b0a2aa291dd2b4e1f2
+[period-compare] date=2026-11-19 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-20 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-21 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-22 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-23 result=EMPTY report_count=0 db_count=0 matches_db=True
+[period-compare] date=2026-11-24 result=OK report_count=40 db_count=40 matches_db=True
+[period-compare] date=2026-11-25 result=OK report_count=45 db_count=45 matches_db=True
+[period-compare] status=OK base=45 previous_day=40 delta=5 prev_avg=20.0 delta_vs_avg=25.0
+[period-compare] mismatched_dates=[] missing_dates=['2026-11-19', '2026-11-20', '2026-11-21', '2026-11-22']
+[daily_news_report] action=replaced_changed final_dir=batch/output/comparison/dt=2026-11-25 status=OK commentary=rule GMS_API_KEY 가 없어 규칙 기반 해설만 사용
+DagRun Finished: dag_id=daily_news_report, execution_date=2026-11-26 15:00:00+00:00, run_id=manual__2026-11-27T00:00:00+09:00, state=success
+$ airflow dags test daily_news_report 2026-11-27 
+[daily_news_report] target_date=2026-11-26 (run_basis - 1 day) window=[2026-11-26T00:00:00+09:00, 2026-11-27T00:00:00+09:00) utc=[2026-11-25T15:00:00Z, 2026-11-26T15:00:00Z)
+[daily_news_report] input table=news_article time_column=collected_at window=[2026-11-26T00:00:00+09:00, 2026-11-27T00:00:00+09:00) row_count=50 distinct_urls=50 first=2026-11-26T00:00:00+09:00 last=2026-11-26T23:59:59+09:00 window_closed=True
+[daily-report] target_date=2026-11-26 timezone=Asia/Seoul window=[2026-11-26T00:00:00+09:00, 2026-11-27T00:00:00+09:00) time_column=collected_at
+[daily-report] status=OK input_rows=50 articles=50 duplicates_dropped=0 category_sum=50 source_sum=50
+[daily-report] precheck_row_count=50 matches_precheck=True
+[daily_news_report] target_date=2026-11-26 status=OK precheck_rows=50 spark_rows=50 articles=50 category_sum=50 source_sum=50 metrics_hash=5723e3acfcdc0259194a58d2d340a363e57f859460b2919a404d5692953c1171
+[daily_news_report] action=replaced_same final_dir=batch/output/daily/dt=2026-11-26 status=OK metrics_hash=5723e3acfcdc0259194a58d2d340a363e57f859460b2919a404d5692953c1171 previous_metrics_hash=5723e3acfcdc0259194a58d2d340a363e57f859460b2919a404d5692953c1171
+[daily_news_report] file daily_report_20261126.pdf sha256=f5cd21fbec035c6669bfe35f7e5cfe30fa32e5b703e5372e9d63af1a392ce66e
+[period-compare] date=2026-11-20 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-21 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-22 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-23 result=EMPTY report_count=0 db_count=0 matches_db=True
+[period-compare] date=2026-11-24 result=OK report_count=40 db_count=40 matches_db=True
+[period-compare] date=2026-11-25 result=OK report_count=45 db_count=45 matches_db=True
+[period-compare] date=2026-11-26 result=OK report_count=50 db_count=50 matches_db=True
+[period-compare] status=OK base=50 previous_day=45 delta=5 prev_avg=28.33 delta_vs_avg=21.67
+[period-compare] mismatched_dates=[] missing_dates=['2026-11-20', '2026-11-21', '2026-11-22']
+[daily_news_report] action=replaced_changed final_dir=batch/output/comparison/dt=2026-11-26 status=OK commentary=rule GMS_API_KEY 가 없어 규칙 기반 해설만 사용
+DagRun Finished: dag_id=daily_news_report, execution_date=2026-11-26 15:00:00+00:00, run_id=manual__2026-11-27T00:00:00+09:00, state=success
+## 반영 이력: batch/output/daily/_runs.jsonl (주요 항목만)
+2026-11-27T03:17:56Z target_date=2026-11-26 action=created          status=OK    metrics_hash=5563ec7a0ea0 previous=-            pdf_sha256=d0255618f7fd
+2026-11-27T03:18:32Z target_date=2026-11-24 action=created          status=OK    metrics_hash=dab4ef20dc27 previous=-            pdf_sha256=36865d0c2d61
+2026-11-27T03:19:09Z target_date=2026-11-25 action=created          status=OK    metrics_hash=ca9a68502b98 previous=-            pdf_sha256=dc94ea535d91
+2026-11-27T03:19:46Z target_date=2026-11-26 action=replaced_same    status=OK    metrics_hash=5563ec7a0ea0 previous=5563ec7a0ea0 pdf_sha256=d0255618f7fd
+2026-11-27T03:20:21Z target_date=2026-11-23 action=created          status=EMPTY metrics_hash=d3b5bc655195 previous=-            pdf_sha256=7d7691e2db1b
+2026-11-27T03:20:56Z target_date=2026-11-26 action=replaced_same    status=OK    metrics_hash=5563ec7a0ea0 previous=5563ec7a0ea0 pdf_sha256=d0255618f7fd
+2026-11-27T03:21:33Z target_date=2026-11-26 action=replaced_changed status=OK    metrics_hash=5723e3acfcdc previous=5563ec7a0ea0 pdf_sha256=f5cd21fbec03
+2026-11-27T03:22:10Z target_date=2026-11-26 action=replaced_same    status=OK    metrics_hash=5723e3acfcdc previous=5723e3acfcdc pdf_sha256=f5cd21fbec03
+2026-11-27T03:22:47Z target_date=2026-11-25 action=replaced_changed status=OK    metrics_hash=0def3659d256 previous=ca9a68502b98 pdf_sha256=6a3b78592d4e
+2026-11-27T03:23:25Z target_date=2026-11-26 action=replaced_same    status=OK    metrics_hash=5723e3acfcdc previous=5723e3acfcdc pdf_sha256=f5cd21fbec03
+
+## 날짜마다 디렉터리 하나, 임시 경로는 남지 않음
+$ ls batch/output batch/output/daily
+batch/output:
+comparison
+daily
+
+batch/output/daily:
+_runs.jsonl
+dt=2026-11-23
+dt=2026-11-24
+dt=2026-11-25
+dt=2026-11-26

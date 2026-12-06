@@ -1,0 +1,59 @@
+$ python -m unittest discover -s tests -p "test_batch_*.py" -v     (Python 3.11, Airflow 2.10.5, PySpark 3.5.4, matplotlib 3.11.2)
+test_detects_results_that_no_longer_match_the_database (test_batch_common.ComparisonTest.test_detects_results_that_no_longer_match_the_database) ... ok
+test_insufficient_without_earlier_results (test_batch_common.ComparisonTest.test_insufficient_without_earlier_results) ... ok
+test_missing_previous_day_is_not_treated_as_zero (test_batch_common.ComparisonTest.test_missing_previous_day_is_not_treated_as_zero) ... ok
+test_totals_and_basis (test_batch_common.ComparisonTest.test_totals_and_basis) ... ok
+test_counts_are_sorted_and_checked_against_input (test_batch_common.DailyMetricsTest.test_counts_are_sorted_and_checked_against_input) ... ok
+test_description_quotes_the_metrics (test_batch_common.DailyMetricsTest.test_description_quotes_the_metrics) ... ok
+test_empty_input_is_a_status_not_an_error (test_batch_common.DailyMetricsTest.test_empty_input_is_a_status_not_an_error) ... ok
+test_hash_changes_with_the_data (test_batch_common.DailyMetricsTest.test_hash_changes_with_the_data) ... ok
+test_hash_ignores_row_order_and_run_info (test_batch_common.DailyMetricsTest.test_hash_ignores_row_order_and_run_info) ... ok
+test_precheck_mismatch (test_batch_common.DailyMetricsTest.test_precheck_mismatch) ... ok
+test_repeated_keywords_only_and_tie_break_by_name (test_batch_common.DailyMetricsTest.test_repeated_keywords_only_and_tie_break_by_name) ... ok
+test_sum_mismatch_is_reported (test_batch_common.DailyMetricsTest.test_sum_mismatch_is_reported) ... ok
+test_result_paths_are_identified_by_date (test_batch_common.PathTest.test_result_paths_are_identified_by_date) ... ok
+test_count_query_binds_the_same_boundary (test_batch_common.QueryTest.test_count_query_binds_the_same_boundary) ... ok
+test_input_query_uses_explicit_offsets_and_needed_columns_only (test_batch_common.QueryTest.test_input_query_uses_explicit_offsets_and_needed_columns_only) ... ok
+test_period_count_query_groups_by_local_date (test_batch_common.QueryTest.test_period_count_query_groups_by_local_date) ... ok
+test_defaults_match_previous_round_storage (test_batch_common.SettingsTest.test_defaults_match_previous_round_storage) ... ok
+test_env_overrides (test_batch_common.SettingsTest.test_env_overrides) ... ok
+test_load_categories (test_batch_common.SettingsTest.test_load_categories) ... ok
+test_rejects_values_that_would_change_the_query (test_batch_common.SettingsTest.test_rejects_values_that_would_change_the_query) ... ok
+test_consecutive_windows_share_no_instant (test_batch_common.WindowTest.test_consecutive_windows_share_no_instant) ... ok
+test_daily_window_is_half_open_local_day (test_batch_common.WindowTest.test_daily_window_is_half_open_local_day) ... ok
+test_date_range (test_batch_common.WindowTest.test_date_range) ... ok
+test_target_date_is_previous_local_day (test_batch_common.WindowTest.test_target_date_is_previous_local_day) ... ok
+test_target_date_override_and_validation (test_batch_common.WindowTest.test_target_date_override_and_validation) ... ok
+test_target_date_uses_local_date_not_utc_date (test_batch_common.WindowTest.test_target_date_uses_local_date_not_utc_date) ... ok
+test_window_closed (test_batch_common.WindowTest.test_window_closed) ... ok
+test_schedule_and_retry_policy (test_batch_pipeline.DagDefinitionTest.test_schedule_and_retry_policy) ... ok
+test_spark_tasks_receive_processing_date_not_run_date (test_batch_pipeline.DagDefinitionTest.test_spark_tasks_receive_processing_date_not_run_date) ... ok
+test_task_dependencies_follow_input_analysis_store (test_batch_pipeline.DagDefinitionTest.test_task_dependencies_follow_input_analysis_store) ... ok
+test_comparison_pdf_with_and_without_previous_results (test_batch_pipeline.ReportTest.test_comparison_pdf_with_and_without_previous_results) ... ok
+test_daily_pdf_is_reproducible (test_batch_pipeline.ReportTest.test_daily_pdf_is_reproducible) ... ok
+test_empty_input_still_produces_a_report (test_batch_pipeline.ReportTest.test_empty_input_still_produces_a_report) ... ok
+test_more_than_eight_categories_fold_into_one_neutral_group (test_batch_pipeline.ReportTest.test_more_than_eight_categories_fold_into_one_neutral_group) ... ok
+test_wrap_text_measures_rendered_width (test_batch_pipeline.ReportTest.test_wrap_text_measures_rendered_width) ... ok
+test_duplicate_url_is_counted_once (test_batch_pipeline.SparkAggregationTest.test_duplicate_url_is_counted_once) ... ok
+test_empty_input (test_batch_pipeline.SparkAggregationTest.test_empty_input) ... ok
+test_keywords_are_normalised_and_counted_once_per_article (test_batch_pipeline.SparkAggregationTest.test_keywords_are_normalised_and_counted_once_per_article) ... ok
+test_period_comparison_reads_published_daily_results (test_batch_pipeline.SparkAggregationTest.test_period_comparison_reads_published_daily_results) ... ok
+test_same_input_gives_same_hash (test_batch_pipeline.SparkAggregationTest.test_same_input_gives_same_hash) ... ok
+test_generate_never_raises_and_always_has_rule_text (test_batch_store.CommentaryTest.test_generate_never_raises_and_always_has_rule_text) ... ok
+test_no_key_or_off_falls_back_to_rules (test_batch_store.CommentaryTest.test_no_key_or_off_falls_back_to_rules) ... ok
+test_rule_based_sentences_quote_the_numbers (test_batch_store.CommentaryTest.test_rule_based_sentences_quote_the_numbers) ... ok
+test_rule_based_without_previous_day (test_batch_store.CommentaryTest.test_rule_based_without_previous_day) ... ok
+test_successful_call_sends_only_report_numbers (test_batch_store.CommentaryTest.test_successful_call_sends_only_report_numbers) ... ok
+test_transient_error_is_retried_and_auth_error_is_not (test_batch_store.CommentaryTest.test_transient_error_is_retried_and_auth_error_is_not) ... ok
+test_csv_is_byte_stable (test_batch_store.PublishTest.test_csv_is_byte_stable) ... ok
+test_first_run_creates_result_identified_by_date (test_batch_store.PublishTest.test_first_run_creates_result_identified_by_date) ... ok
+test_incomplete_staging_does_not_touch_previous_result (test_batch_store.PublishTest.test_incomplete_staging_does_not_touch_previous_result) ... ok
+test_load_daily_metrics (test_batch_store.PublishTest.test_load_daily_metrics) ... ok
+test_missing_staging_is_an_explicit_error (test_batch_store.PublishTest.test_missing_staging_is_an_explicit_error) ... ok
+test_prepare_staging_clears_leftovers_of_a_failed_attempt (test_batch_store.PublishTest.test_prepare_staging_clears_leftovers_of_a_failed_attempt) ... ok
+test_rerun_replaces_without_duplicating (test_batch_store.PublishTest.test_rerun_replaces_without_duplicating) ... ok
+
+----------------------------------------------------------------------
+Ran 54 tests in 25.659s
+
+OK

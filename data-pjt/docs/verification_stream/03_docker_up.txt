@@ -1,0 +1,134 @@
+$ docker network inspect de_net
+exit=0 (이미 존재)
+
+$ docker compose -f docker-compose-postgres.yml up -d postgres
+exit=0
+ Container data-pjt-postgres-1 Running 
+
+
+$ docker compose -f docker-compose-kafka.yml up -d
+exit=0
+ Container data-pjt-kafka-kafka-1 Running 
+ Container data-pjt-kafka-kafka-1 Waiting 
+ Container data-pjt-kafka-kafka-1 Healthy 
+ Container data-pjt-kafka-kafka-init-1 Starting 
+ Container data-pjt-kafka-kafka-init-1 Started 
+
+
+$ docker compose -f docker-compose-flink.yml up -d --build
+exit=0
+ Image data-pjt-flink:1.20 Building 
+ Image data-pjt-flink:1.20 Building 
+ Image data-pjt-flink:1.20 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.01kB 0.0s done
+#1 DONE 0.0s
+
+#2 [job-submitter internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.46kB done
+#2 DONE 0.2s
+
+#3 [taskmanager internal] load metadata for docker.io/library/flink:1.20.5-java17
+#3 DONE 1.7s
+
+#4 [taskmanager internal] load .dockerignore
+#4 transferring context: 221B 0.0s done
+#4 DONE 0.2s
+
+#5 [taskmanager internal] load build context
+#5 DONE 0.0s
+
+#6 [taskmanager 1/9] FROM docker.io/library/flink:1.20.5-java17@sha256:7d051ec9aa4048eb7e40ce0f71061a335147f7d1683628a677ff796bfeb41e32
+#6 resolve docker.io/library/flink:1.20.5-java17@sha256:7d051ec9aa4048eb7e40ce0f71061a335147f7d1683628a677ff796bfeb41e32
+#6 resolve docker.io/library/flink:1.20.5-java17@sha256:7d051ec9aa4048eb7e40ce0f71061a335147f7d1683628a677ff796bfeb41e32 0.2s done
+#6 resolve docker.io/library/flink:1.20.5-java17@sha256:7d051ec9aa4048eb7e40ce0f71061a335147f7d1683628a677ff796bfeb41e32 0.2s done
+#6 DONE 0.3s
+
+#5 [jobmanager internal] load build context
+#5 transferring context: 1.04kB done
+#5 DONE 0.1s
+
+#7 [job-submitter 2/9] RUN apt-get update  && apt-get install -y python3 python3-pip python3-dev  && ln -sf /usr/bin/python3 /usr/bin/python  && rm -rf /var/lib/apt/lists/*
+#7 CACHED
+
+#8 [job-submitter 4/9] RUN wget -nv -O "/opt/flink/lib/flink-sql-connector-kafka-3.4.0-1.20.jar"     "https://repo1.maven.org/maven2/org/apache/flink/flink-sql-connector-kafka/3.4.0-1.20/flink-sql-connector-kafka-3.4.0-1.20.jar"
+#8 CACHED
+
+#9 [job-submitter 6/9] COPY config /opt/pipeline/config
+#9 CACHED
+
+#10 [job-submitter 7/9] COPY postgres /opt/pipeline/postgres
+#10 CACHED
+
+#11 [job-submitter 5/9] COPY consumer /opt/pipeline/consumer
+#11 CACHED
+
+#12 [job-submitter 8/9] COPY tests/fixtures /opt/pipeline/tests/fixtures
+#12 CACHED
+
+#13 [job-submitter 3/9] RUN FLINK_VERSION="$(ls /opt/flink/lib/flink-dist-*.jar | sed -E 's/.*flink-dist-([0-9.]+)\.jar/\1/')"  && echo "Flink ${FLINK_VERSION} / $(python3 --version)"  && pip3 install --no-cache-dir "setuptools<81" "apache-flink==${FLINK_VERSION}" psycopg2-binary==2.9.10
+#13 CACHED
+
+#14 [job-submitter 9/9] RUN mkdir -p /opt/flink/checkpoints  && chown -R flink:flink /opt/pipeline /opt/flink/checkpoints /opt/flink/lib
+#14 CACHED
+
+#15 [jobmanager] exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:53f6ed6ea174bd54d6b00dad6bddb33f27c5d0c8edb2f31297c4e2b496c841c1 0.1s done
+#15 exporting config sha256:cb48e5f848df4266a21e235966ece77fa6adbb8b281a5c2a79fe4ca88b34fa85
+#15 exporting config sha256:cb48e5f848df4266a21e235966ece77fa6adbb8b281a5c2a79fe4ca88b34fa85 0.1s done
+#15 exporting attestation manifest sha256:efba145063a4d787a8a5a1fad32d4adf67910ad8807be3b26fa86d9aaacc1a25
+#15 exporting attestation manifest sha256:efba145063a4d787a8a5a1fad32d4adf67910ad8807be3b26fa86d9aaacc1a25 0.3s done
+#15 exporting manifest list sha256:b281be1c9f15d9f6b9b217ec746b4e883f03201ab841f4a9be8b5b941477cc62
+#15 exporting manifest list sha256:b281be1c9f15d9f6b9b217ec746b4e883f03201ab841f4a9be8b5b941477cc62 0.1s done
+#15 naming to docker.io/library/data-pjt-flink:1.20 0.0s done
+#15 unpacking to docker.io/library/data-pjt-flink:1.20 0.1s done
+#15 DONE 1.0s
+
+#16 [taskmanager] exporting to image
+#16 exporting layers done
+#16 exporting manifest sha256:15ba4280f201e7835cffaeccee3f325de960a6bf93f898d9c81d6bf761522c6a 0.2s done
+#16 exporting config sha256:d350f0e8f9f690d7f3cadd2b63e0c14e849c64c6ff2072a513fb6a59a322db09 0.3s done
+#16 exporting attestation manifest sha256:54521eaffeff0c676ddd7ad4700a57033cfc9da47211e73253b85d07d17fa36c 0.1s done
+#16 exporting manifest list sha256:3cf31cb1c1f03ca568a12770f430593ffeb45718185229e09dbaa4f7a0db0d5d 0.1s done
+#16 naming to docker.io/library/data-pjt-flink:1.20 0.0s done
+#16 unpacking to docker.io/library/data-pjt-flink:1.20 0.0s done
+#16 DONE 1.0s
+
+#17 [job-submitter] exporting to image
+#17 exporting layers done
+#17 exporting manifest sha256:c3bc8d5e29627475aaed2c00690a943e375b7d5e2fc13f5010c99bda3fa3961b 0.2s done
+#17 exporting config sha256:61445fb8d112128ec1d5269b957132bd2ec69ea6546dfc7d14e73b58f5f5f9bc 0.3s done
+#17 exporting attestation manifest sha256:cc182878234db157839e585325d40912668285ce15aef243ef1accac5eba0a6b 0.1s done
+#17 exporting manifest list sha256:88bc16ab32f888da98cfab88f250a81d482496c73071527b498b493aad1546c9 0.1s done
+#17 naming to docker.io/library/data-pjt-flink:1.20 0.0s done
+#17 unpacking to docker.io/library/data-pjt-flink:1.20 0.0s done
+#17 DONE 1.1s
+
+#18 [jobmanager] resolving provenance for metadata file
+#18 DONE 0.1s
+
+#19 [taskmanager] resolving provenance for metadata file
+#19 DONE 0.1s
+
+#20 [job-submitter] resolving provenance for metadata file
+#20 DONE 0.0s
+ Image data-pjt-flink:1.20 Built 
+ Image data-pjt-flink:1.20 Built 
+ Image data-pjt-flink:1.20 Built 
+ Container data-pjt-flink-jobmanager-1 Recreate 
+ Container data-pjt-flink-jobmanager-1 Recreated 
+ Container data-pjt-flink-taskmanager-1 Recreate 
+ Container data-pjt-flink-taskmanager-1 Recreated 
+ Container data-pjt-flink-job-submitter-1 Recreate 
+ Container data-pjt-flink-job-submitter-1 Recreated 
+ Container data-pjt-flink-jobmanager-1 Starting 
+ Container data-pjt-flink-jobmanager-1 Started 
+ Container data-pjt-flink-jobmanager-1 Waiting 
+ Container data-pjt-flink-jobmanager-1 Healthy 
+ Container data-pjt-flink-taskmanager-1 Starting 
+ Container data-pjt-flink-taskmanager-1 Started 
+ Container data-pjt-flink-jobmanager-1 Waiting 
+ Container data-pjt-flink-jobmanager-1 Healthy 
+ Container data-pjt-flink-job-submitter-1 Starting 
+ Container data-pjt-flink-job-submitter-1 Started

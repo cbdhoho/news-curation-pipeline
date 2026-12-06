@@ -1,0 +1,97 @@
+# 빈 입력: 처리 기간에 행이 없는 날짜(2026-11-23) → 실패가 아니라 status=EMPTY 결과
+
+$ airflow dags test daily_news_report 2026-11-27 --conf '{"target_date": "2026-11-23"}'
+[daily_news_report] run_id=manual__2026-11-27T00:00:00+09:00 run_type=manual run_basis=2026-11-26T15:00:00+00:00
+[daily_news_report] target_date=2026-11-23 (conf.target_date) window=[2026-11-23T00:00:00+09:00, 2026-11-24T00:00:00+09:00) utc=[2026-11-22T15:00:00Z, 2026-11-23T15:00:00Z)
+Marking task as SUCCESS. dag_id=daily_news_report, task_id=resolve_window, run_id=manual__2026-11-27T00:00:00+09:00
+[daily_news_report] input table=news_article time_column=collected_at window=[2026-11-23T00:00:00+09:00, 2026-11-24T00:00:00+09:00) row_count=0 distinct_urls=0 first=None last=None window_closed=True
+[daily_news_report] 빈 입력입니다. 정책에 따라 실패로 처리하지 않고 status=EMPTY 결과를 만듭니다.
+Marking task as SUCCESS. dag_id=daily_news_report, task_id=check_input, run_id=manual__2026-11-27T00:00:00+09:00
+Spark-Submit cmd: spark-submit --master spark://127.0.0.1:7077 --conf spark.sql.session.timeZone=Asia/Seoul --conf spark.ui.showConsoleProgress=false --conf spark.sql.shuffle.partitions=4 --conf spark.driver.host=127.0.0.1 --conf spark.driver.bindAddress=0.0.0.0 --executor-memory 1g --driver-memory 1g --name daily_news_report_2026-11-23 batch/dags/scripts/spark_daily_report.py --target-date 2026-11-23 --staging-dir batch/output/_staging/daily/dt=2026-11-23/manual__2026-11-27T00_00_00_09_00 --run-id manual__2026-11-27T00:00:00+09:00 --expected-count 0
+[daily-report] target_date=2026-11-23 timezone=Asia/Seoul window=[2026-11-23T00:00:00+09:00, 2026-11-24T00:00:00+09:00) time_column=collected_at
+[daily-report] input=jdbc:postgresql://127.0.0.1:5433/news table=news_article staging=batch/output/_staging/daily/dt=2026-11-23/manual__2026-11-27T00_00_00_09_00
+[daily-report] status=EMPTY input_rows=0 articles=0 duplicates_dropped=0 category_sum=0 source_sum=0
+[daily-report] category IT·과학=0 share=0.0000
+[daily-report] category 경제=0 share=0.0000
+[daily-report] category 국제=0 share=0.0000
+[daily-report] category 문화·생활=0 share=0.0000
+[daily-report] category 미분류=0 share=0.0000
+[daily-report] category 사회=0 share=0.0000
+[daily-report] category 스포츠=0 share=0.0000
+[daily-report] category 연예=0 share=0.0000
+[daily-report] category 정치=0 share=0.0000
+[daily-report] precheck_row_count=0 matches_precheck=True
+[daily-report] metrics_hash=d3b5bc6551959f382e5b4a83ffc8eed6fcbaac5b10b7c4ea287be0ed3a5a20a0 files=['category_counts.csv', 'keyword_counts.csv', 'metrics.json', 'source_counts.csv']
+Marking task as SUCCESS. dag_id=daily_news_report, task_id=spark_aggregate, run_id=manual__2026-11-27T00:00:00+09:00
+[daily_news_report] target_date=2026-11-23 status=EMPTY precheck_rows=0 spark_rows=0 articles=0 category_sum=0 source_sum=0 metrics_hash=d3b5bc6551959f382e5b4a83ffc8eed6fcbaac5b10b7c4ea287be0ed3a5a20a0
+Marking task as SUCCESS. dag_id=daily_news_report, task_id=validate_metrics, run_id=manual__2026-11-27T00:00:00+09:00
+[daily_news_report] pdf=batch/output/_staging/daily/dt=2026-11-23/manual__2026-11-27T00_00_00_09_00/daily_report_20261123.pdf bytes=63304 sha256=7d7691e2db1bbb5929f76f4718728a0100a9c933c77828346b4e2e1a9da04a85
+Marking task as SUCCESS. dag_id=daily_news_report, task_id=render_report, run_id=manual__2026-11-27T00:00:00+09:00
+[daily_news_report] action=created final_dir=batch/output/daily/dt=2026-11-23 status=EMPTY metrics_hash=d3b5bc6551959f382e5b4a83ffc8eed6fcbaac5b10b7c4ea287be0ed3a5a20a0 previous_metrics_hash=None
+[daily_news_report] file category_counts.csv sha256=07eb570a2cba2e23e80c75f42055c3940be6947ef2cfd188d716b86d5aaa5f32
+[daily_news_report] file daily_report_20261123.pdf sha256=7d7691e2db1bbb5929f76f4718728a0100a9c933c77828346b4e2e1a9da04a85
+[daily_news_report] file keyword_counts.csv sha256=de0099e15fd015f4d41b448818d10a86bdb27f7a3035b68b253d092eca4c8271
+[daily_news_report] file metrics.json sha256=c1783b7683ac6b614a165ddd867dcb4be1cae6ca14cf66ebd3d7cffdb358f2bf
+[daily_news_report] file source_counts.csv sha256=cd3e6f677861958cfe76d2ba0528f0264f6aebe8e1b5445602a045e48ed17707
+Marking task as SUCCESS. dag_id=daily_news_report, task_id=publish_result, run_id=manual__2026-11-27T00:00:00+09:00
+[daily_news_report] compare base_date=2026-11-23 days=7
+Marking task as SUCCESS. dag_id=daily_news_report, task_id=compare_gate, run_id=manual__2026-11-27T00:00:00+09:00
+Spark-Submit cmd: spark-submit --master spark://127.0.0.1:7077 --conf spark.sql.session.timeZone=Asia/Seoul --conf spark.ui.showConsoleProgress=false --conf spark.sql.shuffle.partitions=4 --conf spark.driver.host=127.0.0.1 --conf spark.driver.bindAddress=0.0.0.0 --executor-memory 1g --driver-memory 1g --name news_period_comparison_2026-11-23 batch/dags/scripts/spark_period_compare.py --base-date 2026-11-23 --days 7 --staging-dir batch/output/_staging/comparison/dt=2026-11-23/manual__2026-11-27T00_00_00_09_00 --run-id manual__2026-11-27T00:00:00+09:00
+[period-compare] base_date=2026-11-23 period=2026-11-17~2026-11-23 days=7 root=batch/output
+[period-compare] date=2026-11-17 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-18 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-19 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-20 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-21 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-22 result=MISSING report_count=None db_count=0 matches_db=None
+[period-compare] date=2026-11-23 result=EMPTY report_count=0 db_count=0 matches_db=True
+[period-compare] status=INSUFFICIENT base=0 previous_day=None delta=None prev_avg=None delta_vs_avg=None
+[period-compare] mismatched_dates=[] missing_dates=['2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20', '2026-11-21', '2026-11-22']
+[period-compare] metrics_hash=5e0eac0fe246a6603a55dbb6dabc6d81dcc40dd38be1fbbb3d940526e7a3df37 files=['category_by_date.csv', 'comparison.json', 'keyword_trend.csv']
+Marking task as SUCCESS. dag_id=daily_news_report, task_id=spark_period_compare, run_id=manual__2026-11-27T00:00:00+09:00
+[daily_news_report] date=2026-11-17 result=MISSING report_count=None db_count=0 matches_db=None
+[daily_news_report] date=2026-11-18 result=MISSING report_count=None db_count=0 matches_db=None
+[daily_news_report] date=2026-11-19 result=MISSING report_count=None db_count=0 matches_db=None
+[daily_news_report] date=2026-11-20 result=MISSING report_count=None db_count=0 matches_db=None
+[daily_news_report] date=2026-11-21 result=MISSING report_count=None db_count=0 matches_db=None
+[daily_news_report] date=2026-11-22 result=MISSING report_count=None db_count=0 matches_db=None
+[daily_news_report] date=2026-11-23 result=EMPTY report_count=0 db_count=0 matches_db=True
+[daily_news_report] action=created final_dir=batch/output/comparison/dt=2026-11-23 status=INSUFFICIENT commentary=rule GMS_API_KEY 가 없어 규칙 기반 해설만 사용
+Marking task as SUCCESS. dag_id=daily_news_report, task_id=publish_comparison, run_id=manual__2026-11-27T00:00:00+09:00
+DagRun Finished: dag_id=daily_news_report, execution_date=2026-11-26 15:00:00+00:00, run_id=manual__2026-11-27T00:00:00+09:00, state=success
+
+$ cat batch/output/daily/dt=2026-11-23/category_counts.csv
+category,article_count,share
+IT·과학,0,0.0000
+경제,0,0.0000
+국제,0,0.0000
+문화·생활,0,0.0000
+미분류,0,0.0000
+사회,0,0.0000
+스포츠,0,0.0000
+연예,0,0.0000
+정치,0,0.0000
+
+$ python -c "..."   # metrics.json 의 status, input, checks
+{
+ "target_date": "2026-11-23",
+ "status": "EMPTY",
+ "input": {
+  "article_count": 0,
+  "default_category": "미분류",
+  "duplicates_dropped": 0,
+  "first_event_time": null,
+  "keywords_unparseable_count": 0,
+  "last_event_time": null,
+  "no_keywords_count": 0,
+  "row_count": 0,
+  "table": "news_article",
+  "uncategorized_count": 0
+ },
+ "checks": {
+  "category_sum": 0,
+  "category_sum_equals_input": true,
+  "source_sum": 0,
+  "source_sum_equals_input": true
+ }
+}

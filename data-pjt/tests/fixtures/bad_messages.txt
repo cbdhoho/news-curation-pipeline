@@ -1,0 +1,6 @@
+this is not json
+[1, 2, 3]
+{"schema_version":1,"title":"필수 키가 빠진 메시지"}
+{"schema_version":1,"message_type":"news_article","article_id":"aec6e110e2d6dbbfd67cd25ca3efa5ee0e563c04b5bee1766e8a2b7916698bfb","url":"https://example.com/stream/4","title":"   ","content":"제목이 비었고 발행 시각 형식이 틀린 메시지","source":"스트림 검증","writer":"기자 A","source_category":"기술","published_at":"2026/11/13 10:00","collected_at":"2026-11-13T01:00:00Z"}
+{"schema_version":1,"message_type":"news_article","article_id":"d6c5ed4260ccae517e1843d8d7eb99b74785219f43501e92b9df312a3fa2158d","url":"https://example.com/stream/5","title":"식별값이 URL과 맞지 않는 메시지","content":"article_id 가 다른 URL의 해시입니다.","source":"스트림 검증","writer":"기자 A","source_category":"기술","published_at":"2026-11-12T23:15:00Z","collected_at":"2026-11-13T01:00:00Z"}
+{"schema_version":2,"message_type":"news_article","article_id":"9bd8f560d6521ceb0bc6a306977c7cb8ccea1933f3ee6bd9479f71e795dafe79","url":"https://example.com/stream/6","title":"지원하지 않는 스키마 버전","content":"schema_version 이 2 입니다.","source":"스트림 검증","writer":"기자 A","source_category":"기술","published_at":"2026-11-12T23:15:00Z","collected_at":"2026-11-13T01:00:00Z"}

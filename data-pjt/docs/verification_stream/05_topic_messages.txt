@@ -1,0 +1,26 @@
+topic=news-articles sampled=12 this_run=12
+
+partition=0 offset=0 key=https://example.com/verify/202611130310043e2a/2
+  {"schema_version":1,"message_type":"news_article","article_id":"e733daf48aa0146ac961d2268c0fa84a90c267f789d15bddff3d1301ef7f30e2","url":"https://example.com/verify/202611130310043e2a/2","title":"Parliament debates new election law 202611130310043e2a","content":"The government and opposition MPs debated a new election law.","source":"스트림 검증","writer":"검증 기자","source_category":null,"published_at":"2026-11-13T02:10:41Z","collected_at":"2026-11-13T03:10:41Z"}
+partition=0 offset=1 key=https://example.com/verify/202611130310043e2a/3
+  {"schema_version":1,"message_type":"news_article","article_id":"e02e2ad6bf39e0adf8e343249e15c56efa4663371e5d01d6d9dbf1f44f96924a","url":"https://example.com/verify/202611130310043e2a/3","title":"프로야구 한국시리즈 우승 202611130310043e2a","content":"감독과 선수들이 리그 우승을 차지했다.","source":"스트림 검증","writer":"검증 기자","source_category":"스포츠","published_at":"2026-11-13T02:10:41Z","collected_at":"2026-11-13T03:10:41Z"}
+partition=0 offset=2 key=https://example.com/verify/202611130310043e2a/2
+  {"schema_version":1,"message_type":"news_article","article_id":"e733daf48aa0146ac961d2268c0fa84a90c267f789d15bddff3d1301ef7f30e2","url":"https://example.com/verify/202611130310043e2a/2","title":"Parliament debates new election law 202611130310043e2a","content":"The government and opposition MPs debated a new election law.","source":"스트림 검증","writer":"검증 기자","source_category":null,"published_at":"2026-11-13T02:10:41Z","collected_at":"2026-11-13T03:15:41Z"}
+partition=0 offset=3 key=https://example.com/verify/202611130310043e2a/3
+  {"schema_version":1,"message_type":"news_article","article_id":"e02e2ad6bf39e0adf8e343249e15c56efa4663371e5d01d6d9dbf1f44f96924a","url":"https://example.com/verify/202611130310043e2a/3","title":"프로야구 한국시리즈 우승 202611130310043e2a","content":"감독과 선수들이 리그 우승을 차지했다.","source":"스트림 검증","writer":"검증 기자","source_category":"스포츠","published_at":"2026-11-13T02:10:41Z","collected_at":"2026-11-13T03:15:41Z"}
+partition=0 offset=4 key=https://example.com/verify/202611130310043e2a/4
+  {"schema_version":1,"message_type":"news_article","article_id":"2500e629b95bcdd8f85c0b44c7729bcd8fccf53a8367c73f9adf69a82d22d781","url":"https://example.com/verify/202611130310043e2a/4","title":"오류 메시지 뒤에 들어온 정상 기사 202611130310043e2a","content":"깨진 메시지가 있어도 처리는 계속된다.","source":"스트림 검증","writer":"검증 기자","source_category":"사회","published_at":"2026-11-13T02:21:41Z","collected_at":"2026-11-13T03:21:41Z"}
+partition=1 offset=0 key=None
+  this is not json 202611130310043e2a
+partition=1 offset=1 key=None
+  ["array", "202611130310043e2a"]
+partition=1 offset=2 key=None
+  {"schema_version": 1, "title": "필수 키 누락 202611130310043e2a"}
+partition=1 offset=3 key=None
+  {"schema_version": 1, "message_type": "news_article", "article_id": "ba804ed2a90dac47f2be4a600da7a14ceadc3a3e0fa2c3971f2c356a49076799", "url": "https://example.com/verify/202611130310043e2a/9", "title": "   ", "content": "제목이 비어 있고 발행 시각 형식이 틀림", "source": "스트림 검증", "writer": "검증 기자", "source_category": "기술", "published_at": "2026/11/13 10:00", "collected_at": "2026-11-13T03:10:41Z"}
+partition=2 offset=0 key=https://example.com/verify/202611130310043e2a/1
+  {"schema_version":1,"message_type":"news_article","article_id":"2e2176bf515e3eb15b466418d017222c84da5ef967ab0937076d20d54915231f","url":"https://example.com/verify/202611130310043e2a/1","title":"AI 반도체 수출 사상 최대 202611130310043e2a","content":"<p>인공지능 반도체 수출이 사상 최대를 기록했다.</p> 정부는 투자를 확대한다.","source":"스트림 검증","writer":"검증 기자","source_category":"기술","published_at":"2026-11-13T02:10:41Z","collected_at":"2026-11-13T03:10:41Z"}
+partition=2 offset=1 key=https://example.com/verify/202611130310043e2a/1
+  {"schema_version":1,"message_type":"news_article","article_id":"2e2176bf515e3eb15b466418d017222c84da5ef967ab0937076d20d54915231f","url":"https://example.com/verify/202611130310043e2a/1","title":"AI 반도체 수출 사상 최대 202611130310043e2a","content":"<p>인공지능 반도체 수출이 사상 최대를 기록했다.</p> 정부는 투자를 확대한다.","source":"스트림 검증","writer":"검증 기자","source_category":"기술","published_at":"2026-11-13T02:10:41Z","collected_at":"2026-11-13T03:15:41Z"}
+partition=2 offset=2 key=https://example.com/verify/202611130310043e2a/1
+  {"schema_version":1,"message_type":"news_article","article_id":"2e2176bf515e3eb15b466418d017222c84da5ef967ab0937076d20d54915231f","url":"https://example.com/verify/202611130310043e2a/1","title":"AI 반도체 수출 사상 최대 (정정) 202611130310043e2a","content":"인공지능 반도체 수출이 두 달 연속 사상 최대를 기록했다.","source":"스트림 검증","writer":"검증 기자","source_category":"기술","published_at":"2026-11-13T02:10:41Z","collected_at":"2026-11-13T03:20:41Z"}

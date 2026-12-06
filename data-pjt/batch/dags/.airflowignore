@@ -1,0 +1,2 @@
+# scripts/ 에는 DAG 가 없다 (Spark 스크립트와 공용 모듈). 스케줄러가 DAG 파일로 읽지 않게 한다.
+scripts/

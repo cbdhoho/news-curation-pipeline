@@ -1,0 +1,6 @@
+$ C:\Users\user\AppData\Local\Programs\Python\Python312\python.exe -m producer.kafka_producer --once
+exit=0
+2026-11-13 12:11:02,764 INFO    news_producer ���� ���� ���� sources=['����Ź�', 'BBC News'] topic=news-articles interval=300s once=True
+2026-11-13 12:11:03,006 INFO    news_producer ���� ��� kafka://localhost:9092
+2026-11-13 12:11:03,157 INFO    news_producer ���� ��� {"source": "����Ź�", "feed_url": "https://www.khan.co.kr/rss/rssdata/total_news.xml", "topic": "news-articles", "fetched_count": 50, "sent_count": 50, "skipped_count": 0, "failed_count": 0, "status": "success", "error_message": null}
+2026-11-13 12:11:03,470 INFO    news_producer ���� ��� {"source": "BBC News", "feed_url": "https://feeds.bbci.co.uk/news/rss.xml", "topic": "news-articles", "fetched_count": 34, "sent_count": 34, "skipped_count": 0, "failed_count": 0, "status": "success", "error_message": null}

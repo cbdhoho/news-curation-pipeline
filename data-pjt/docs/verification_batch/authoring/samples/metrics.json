@@ -1,0 +1,176 @@
+{
+  "checks": {
+    "category_sum": 50,
+    "category_sum_equals_input": true,
+    "source_sum": 50,
+    "source_sum_equals_input": true
+  },
+  "input": {
+    "article_count": 50,
+    "default_category": "미분류",
+    "duplicates_dropped": 0,
+    "first_event_time": "2026-11-26T00:00:00+09:00",
+    "keywords_unparseable_count": 0,
+    "last_event_time": "2026-11-26T23:59:59+09:00",
+    "no_keywords_count": 7,
+    "row_count": 50,
+    "table": "news_article",
+    "uncategorized_count": 3
+  },
+  "metrics": {
+    "category_counts": [
+      {
+        "article_count": 11,
+        "category": "사회",
+        "share": 0.22
+      },
+      {
+        "article_count": 9,
+        "category": "스포츠",
+        "share": 0.18
+      },
+      {
+        "article_count": 8,
+        "category": "IT·과학",
+        "share": 0.16
+      },
+      {
+        "article_count": 6,
+        "category": "문화·생활",
+        "share": 0.12
+      },
+      {
+        "article_count": 5,
+        "category": "국제",
+        "share": 0.1
+      },
+      {
+        "article_count": 4,
+        "category": "경제",
+        "share": 0.08
+      },
+      {
+        "article_count": 3,
+        "category": "미분류",
+        "share": 0.06
+      },
+      {
+        "article_count": 3,
+        "category": "정치",
+        "share": 0.06
+      },
+      {
+        "article_count": 1,
+        "category": "연예",
+        "share": 0.02
+      }
+    ],
+    "enrich_status_counts": [
+      {
+        "article_count": 50,
+        "enrich_status": "fallback"
+      }
+    ],
+    "keyword_counts": [
+      {
+        "article_count": 6,
+        "keyword": "교통"
+      },
+      {
+        "article_count": 6,
+        "keyword": "리그"
+      },
+      {
+        "article_count": 6,
+        "keyword": "의료"
+      },
+      {
+        "article_count": 5,
+        "keyword": "건강"
+      },
+      {
+        "article_count": 5,
+        "keyword": "교육"
+      },
+      {
+        "article_count": 5,
+        "keyword": "복지"
+      },
+      {
+        "article_count": 5,
+        "keyword": "올림픽"
+      },
+      {
+        "article_count": 5,
+        "keyword": "우승"
+      },
+      {
+        "article_count": 4,
+        "keyword": "감독"
+      },
+      {
+        "article_count": 4,
+        "keyword": "노동"
+      },
+      {
+        "article_count": 4,
+        "keyword": "무역 협상"
+      },
+      {
+        "article_count": 4,
+        "keyword": "야구"
+      },
+      {
+        "article_count": 4,
+        "keyword": "축구"
+      },
+      {
+        "article_count": 4,
+        "keyword": "환율"
+      },
+      {
+        "article_count": 3,
+        "keyword": "금리"
+      }
+    ],
+    "keyword_summary": {
+      "distinct_keywords": 42,
+      "min_repeat": 2,
+      "repeated_keywords": 31,
+      "top_n": 15
+    },
+    "source_counts": [
+      {
+        "article_count": 50,
+        "source": "batch-sample"
+      }
+    ]
+  },
+  "metrics_hash": "5723e3acfcdc0259194a58d2d340a363e57f859460b2919a404d5692953c1171",
+  "precheck": {
+    "matches": true,
+    "row_count": 50
+  },
+  "report_type": "daily_news_report",
+  "run": {
+    "generated_at": "2026-11-27T03:23:24Z",
+    "run_id": "manual__2026-11-27T00:00:00+09:00",
+    "spark_app_id": "app-20261127122312-0028",
+    "spark_master": "spark://127.0.0.1:7077",
+    "spark_version": "3.5.4"
+  },
+  "schema_version": 1,
+  "status": "OK",
+  "target_date": "2026-11-26",
+  "timezone": "Asia/Seoul",
+  "window": {
+    "boundary": "[start, end)",
+    "end": "2026-11-27T00:00:00+09:00",
+    "end_utc": "2026-11-26T15:00:00Z",
+    "start": "2026-11-26T00:00:00+09:00",
+    "start_utc": "2026-11-25T15:00:00Z",
+    "target_date": "2026-11-26",
+    "time_column": "collected_at",
+    "timezone": "Asia/Seoul"
+  }
+}

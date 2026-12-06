@@ -1,0 +1,20 @@
+{
+  "result": "PASS",
+  "started_at_utc": "2026-11-06T04:34:07.860811+00:00",
+  "steps": {
+    "단위 테스트": "PASS",
+    "Python 의존성": "PASS",
+    "Docker 실행": "PASS",
+    "PostgreSQL 연결": "PASS",
+    "RSS 실수집 2회": "PASS",
+    "PostgreSQL 통합 검증": "PASS",
+    "PostgreSQL SQL 조회": "PASS"
+  },
+  "source_checks": {
+    "2개 수집원/2회 수집": "PASS",
+    "저장 기사 존재/SQL 무결성": "PASS",
+    "수집원별 기사 실제 저장": "PASS"
+  },
+  "actual_postgresql_checked": true,
+  "live_collection_runs": 4
+}

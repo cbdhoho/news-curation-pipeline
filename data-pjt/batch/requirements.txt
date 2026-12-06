@@ -1,0 +1,7 @@
+# 배치 이미지(batch/Dockerfile)에 추가로 설치하는 패키지.
+# pyspark 와 Airflow provider 의 버전은 Dockerfile 이 Airflow constraints 파일로 고정한다.
+apache-airflow-providers-apache-spark
+pyspark
+psycopg2-binary
+# constraints 에 없는 패키지는 여기서 고정한다 (PDF 리포트 생성)
+matplotlib==3.11.2

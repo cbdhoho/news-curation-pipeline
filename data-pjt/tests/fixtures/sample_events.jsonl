@@ -1,0 +1,8 @@
+{"schema_version":1,"message_type":"user_event","event_id":"evt-sample-0001","user_id":"user-001","event_type":"view","article_url":"https://example.com/stream/1","occurred_at":"2026-11-13T01:20:00Z","properties":{"dwell_seconds":42,"referrer":"home"}}
+{"schema_version":1,"message_type":"user_event","event_id":"evt-sample-0002","user_id":"user-001","event_type":"like","article_url":"https://example.com/stream/1","occurred_at":"2026-11-13T01:20:00Z","properties":{}}
+{"schema_version":1,"message_type":"user_event","event_id":"evt-sample-0003","user_id":"user-002","event_type":"click","article_url":"https://example.com/stream/2","occurred_at":"2026-11-13T01:21:00Z","properties":{}}
+{"schema_version":1,"message_type":"user_event","event_id":"evt-sample-0004","user_id":"user-002","event_type":"search","article_url":null,"occurred_at":"2026-11-13T01:22:00Z","properties":{"query":"반도체"}}
+{"schema_version":1,"message_type":"user_event","event_id":"evt-sample-0001","user_id":"user-001","event_type":"view","article_url":"https://example.com/stream/1","occurred_at":"2026-11-13T01:20:00Z","properties":{"dwell_seconds":42,"referrer":"home"}}
+{"schema_version":1,"message_type":"user_event","event_id":"evt-sample-0005","user_id":"user-003","event_type":"purchase","article_url":"https://example.com/stream/1","occurred_at":"2026-11-13T01:20:00Z","properties":{}}
+{not json
+{"schema_version":1,"message_type":"user_event","event_id":"evt-sample-0006","user_id":"user-003","event_type":"view","article_url":null,"occurred_at":"2026-11-13T01:20:00Z","properties":{}}

@@ -1,0 +1,165 @@
+# Airflow · Spark 실행 환경 (8회차): 일간 배치 DAG + Spark standalone(master 1, worker 1)
+#
+#   docker network create de_net                                             # 최초 1회 (이미 있으면 생략)
+#   docker compose -f docker-compose-postgres.yml up -d postgres             # 입력 저장소 (이전 회차 DB)
+#   docker compose -f docker-compose-airflow-spark.yml up -d --build         # 첫 빌드는 수 분
+#   Airflow UI  http://localhost:8080  (계정: .env 의 AIRFLOW_ADMIN_USER / AIRFLOW_ADMIN_PASSWORD)
+#   Spark UI    http://localhost:8082
+#
+# 이전 회차 compose 와 같은 외부 네트워크(de_net)를 쓰므로 입력 DB 에 서비스 이름 postgres 로 접속한다.
+# 배치에는 Kafka·Flink 가 필요 없다. 메모리가 부족하면 그 둘은 내려 두어도 된다.
+#
+# 결과물 공유 경로: ./batch/output ↔ /opt/airflow/output
+#   Airflow 컨테이너(Spark 드라이버, PDF 생성, 최종 반영)와 Spark worker(기간 비교 때 일간 결과 CSV 를 읽음)가
+#   같은 경로로 마운트한다. 호스트에서는 data-pjt/batch/output/ 에서 결과를 바로 열 수 있다.
+#
+# Spark 없이 가볍게 돌리려면 .env 에 SPARK_MASTER_URL=local[2] 를 넣고 Airflow 만 올린다:
+#   docker compose -f docker-compose-airflow-spark.yml up -d --build airflow-webserver airflow-scheduler
+name: data-pjt-batch
+
+x-batch-image: &batch-image
+  image: data-pjt-batch:airflow2.10-spark3.5
+  build:
+    context: .
+    dockerfile: batch/Dockerfile
+    args:
+      AIRFLOW_IMAGE: ${AIRFLOW_IMAGE:-apache/airflow:2.10.5-python3.11}
+      POSTGRES_JDBC_VERSION: ${POSTGRES_JDBC_VERSION:-42.7.4}
+  # Linux·WSL 에서 호스트 디렉터리 권한 오류가 나면 .env 에 AIRFLOW_UID=$(id -u) 를 넣는다.
+  user: "${AIRFLOW_UID:-50000}:0"
+
+x-airflow-common: &airflow-common
+  <<: *batch-image
+  env_file: .env
+  environment: &airflow-env
+    # 컨테이너 안에서는 서비스 이름으로 접속한다 (.env 의 localhost 값을 덮어씀).
+    POSTGRES_HOST: postgres
+    POSTGRES_PORT: "5432"
+    BATCH_OUTPUT_DIR: /opt/airflow/output
+    BATCH_DOMAIN_CONFIG: /opt/pipeline/config/domain.json
+    # Spark 접속 대상. spark://… 이면 standalone 클러스터, local[N] 이면 Airflow 컨테이너 안에서 실행.
+    AIRFLOW_CONN_SPARK_DEFAULT: '{"conn_type": "spark", "host": "${SPARK_MASTER_URL:-spark://spark-master:7077}"}'
+    # 드라이버가 스케줄러 컨테이너에서 실행되므로 worker 가 되돌아올 주소를 알려준다.
+    SPARK_DRIVER_HOST: airflow-scheduler
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:${AIRFLOW_DB_PASSWORD:-airflow}@airflow-db:5432/airflow
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    # 처음에는 일시정지 상태로 등록된다. 예약 실행을 켜려면 UI 의 토글 또는 `airflow dags unpause daily_news_report`.
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+    AIRFLOW__CORE__DEFAULT_TIMEZONE: ${BATCH_TIMEZONE:-Asia/Seoul}
+    AIRFLOW__WEBSERVER__DEFAULT_UI_TIMEZONE: ${BATCH_TIMEZONE:-Asia/Seoul}
+    AIRFLOW__WEBSERVER__SECRET_KEY: ${AIRFLOW_SECRET_KEY:-data-pjt-local-secret}
+    AIRFLOW__SCHEDULER__DAG_DIR_LIST_INTERVAL: "30"
+    AIRFLOW__SCHEDULER__MIN_FILE_PROCESS_INTERVAL: "30"
+    AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: "true"
+  volumes:
+    - ./batch/dags:/opt/airflow/dags
+    - ./batch/logs:/opt/airflow/logs
+    - ./batch/output:/opt/airflow/output
+    - ./config:/opt/pipeline/config:ro
+    - ./tests:/opt/airflow/tests:ro
+    # 9회차: 관련 기사 추천 스크립트 (related_news_refresh DAG 가 실행한다)
+    - ./recommendation:/opt/airflow/recommendation:ro
+
+services:
+  # Airflow 메타데이터 전용 DB. 뉴스 DB(postgres)와 분리해 배치 모듈만 따로 올리고 내릴 수 있게 한다.
+  airflow-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: ${AIRFLOW_DB_PASSWORD:-airflow}
+      POSTGRES_DB: airflow
+    volumes:
+      - airflow_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U airflow -d airflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  # 메타데이터 DB 초기화와 관리자 계정 생성 후 종료한다 (다시 실행해도 안전).
+  airflow-init:
+    <<: *airflow-common
+    environment:
+      <<: *airflow-env
+      _AIRFLOW_DB_MIGRATE: "true"
+      _AIRFLOW_WWW_USER_CREATE: "true"
+      _AIRFLOW_WWW_USER_USERNAME: ${AIRFLOW_ADMIN_USER:-admin}
+      _AIRFLOW_WWW_USER_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD:?Set AIRFLOW_ADMIN_PASSWORD in .env}
+    command: version
+    depends_on:
+      airflow-db:
+        condition: service_healthy
+    restart: "no"
+
+  airflow-webserver:
+    <<: *airflow-common
+    command: webserver
+    ports:
+      - "${AIRFLOW_UI_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  # LocalExecutor: DAG 의 작업(입력 조회, spark-submit, PDF 생성, 반영)이 이 컨테이너에서 실행된다.
+  airflow-scheduler:
+    <<: *airflow-common
+    hostname: airflow-scheduler
+    command: scheduler
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:8974/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  spark-master:
+    <<: *batch-image
+    hostname: spark-master
+    entrypoint: ["/home/airflow/spark/bin/spark-class"]
+    command: ["org.apache.spark.deploy.master.Master", "--host", "spark-master", "--port", "7077", "--webui-port", "8080"]
+    ports:
+      - "${SPARK_MASTER_UI_PORT:-8082}:8080"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:8080/"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
+
+  spark-worker:
+    <<: *batch-image
+    # 실행기가 이 이름으로 자신을 알리므로 드라이버(Airflow 컨테이너)가 이름으로 되찾을 수 있다.
+    hostname: spark-worker
+    entrypoint: ["/home/airflow/spark/bin/spark-class"]
+    command: ["org.apache.spark.deploy.worker.Worker", "spark://spark-master:7077",
+              "--cores", "${SPARK_WORKER_CORES:-2}", "--memory", "${SPARK_WORKER_MEMORY:-2g}",
+              "--webui-port", "8081", "--work-dir", "/tmp/spark-work"]
+    volumes:
+      # 실행기가 드라이버와 같은 경로에서 일간 결과 CSV 를 읽는다 (기간 비교).
+      - ./batch/output:/opt/airflow/output
+    depends_on:
+      spark-master:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  airflow_db:
+
+networks:
+  default:
+    name: ${DOCKER_NETWORK:-de_net}
+    external: true

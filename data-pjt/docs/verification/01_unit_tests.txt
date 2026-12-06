@@ -1,0 +1,36 @@
+$ C:\Users\user\AppData\Local\Programs\Python\Python312\python.exe -m unittest discover -s tests -v
+exit=0
+test_counters_and_invalid_item (test_collector.CollectorTests.test_counters_and_invalid_item) ... 항목 건너뜀 source=테스트 RSS item=4 reason=원문 URL 누락 또는 http(s) 형식 오류
+ok
+test_feed_failure_recorded (test_collector.CollectorTests.test_feed_failure_recorded) ... 수집원 처리 실패 source=테스트 RSS url=https://example.com/rss
+Traceback (most recent call last):
+  File "C:\Users\user\Desktop\de-pjt\data-pjt\producer\collector.py", line 50, in collect_source
+    payload = fetch(source)
+              ^^^^^^^^^^^^^
+  File "C:\Users\user\Desktop\de-pjt\data-pjt\tests\test_collector.py", line 59, in <lambda>
+    result = collect_source(conn, source, lambda s: (_ for _ in ()).throw(TimeoutError("timeout")))
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Desktop\de-pjt\data-pjt\tests\test_collector.py", line 59, in <genexpr>
+    result = collect_source(conn, source, lambda s: (_ for _ in ()).throw(TimeoutError("timeout")))
+TimeoutError: timeout
+ok
+test_atom_supported (test_rss.RSSNormalizationTests.test_atom_supported) ... ok
+test_datetime_converted_to_utc (test_rss.RSSNormalizationTests.test_datetime_converted_to_utc) ... 날짜 해석 불가 (NULL 저장): 'not a date'
+ok
+test_doubly_escaped_html_removed (test_rss.RSSNormalizationTests.test_doubly_escaped_html_removed) ... ok
+test_feed_has_items (test_rss.RSSNormalizationTests.test_feed_has_items) ... ok
+test_html_removed_and_entities (test_rss.RSSNormalizationTests.test_html_removed_and_entities) ... ok
+test_invalid_item_skipped (test_rss.RSSNormalizationTests.test_invalid_item_skipped) ... ok
+test_malformed_xml_rejected (test_rss.RSSNormalizationTests.test_malformed_xml_rejected) ... ok
+test_missing_date_author_category_policy (test_rss.RSSNormalizationTests.test_missing_date_author_category_policy) ... ok
+test_missing_url_rejected (test_rss.RSSNormalizationTests.test_missing_url_rejected) ... ok
+test_source_count_at_least_two (test_rss.RSSNormalizationTests.test_source_count_at_least_two) ... ok
+test_tracking_params_removed_and_query_kept (test_rss.RSSNormalizationTests.test_tracking_params_removed_and_query_kept) ... ok
+test_another_source_keeps_single_article_both_sources (test_storage.StorageTests.test_another_source_keeps_single_article_both_sources) ... ok
+test_modified_input_updates_existing_row (test_storage.StorageTests.test_modified_input_updates_existing_row) ... ok
+test_same_input_does_not_create_rows (test_storage.StorageTests.test_same_input_does_not_create_rows) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.009s
+
+OK

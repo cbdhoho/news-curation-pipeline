@@ -1,0 +1,19 @@
+$ docker compose -f docker-compose-postgres.yml config --quiet
+exit=0
+$ docker compose -f docker-compose-postgres.yml config --services
+postgres 
+
+$ docker compose -f docker-compose-kafka.yml config --quiet
+exit=0
+$ docker compose -f docker-compose-kafka.yml config --services
+kafka kafka-init 
+
+$ docker compose -f docker-compose-flink.yml config --quiet
+exit=0
+$ docker compose -f docker-compose-flink.yml config --services
+job-submitter jobmanager taskmanager 
+
+$ docker compose -f docker-compose-kafka.yml --profile producer config --services
+kafka kafka-init news-producer 
+$ docker compose -f docker-compose-postgres.yml --profile legacy config --services
+collector postgres 

@@ -1,0 +1,250 @@
+{
+  "news_article_total": 170,
+  "duplicate_url_groups": 0,
+  "by_enrich_status": [
+    [
+      "fallback",
+      87
+    ],
+    [
+      "pending",
+      83
+    ]
+  ],
+  "by_category": [
+    [
+      "미분류",
+      50
+    ],
+    [
+      "사회",
+      17
+    ],
+    [
+      "사회 일반",
+      16
+    ],
+    [
+      "정치",
+      15
+    ],
+    [
+      "국제",
+      10
+    ],
+    [
+      "경제",
+      9
+    ],
+    [
+      "IT·과학",
+      7
+    ],
+    [
+      "경제 일반",
+      6
+    ],
+    [
+      "스포츠",
+      5
+    ],
+    [
+      "연예",
+      5
+    ],
+    [
+      "문화 일반",
+      4
+    ],
+    [
+      "국회·정당",
+      3
+    ],
+    [
+      "국제 일반",
+      3
+    ],
+    [
+      "정치일반",
+      3
+    ],
+    [
+      "법원·검찰",
+      3
+    ],
+    [
+      "젠더",
+      2
+    ],
+    [
+      "문화·생활",
+      2
+    ],
+    [
+      "생활",
+      2
+    ],
+    [
+      "산업·재계",
+      1
+    ],
+    [
+      "북한·한반도",
+      1
+    ],
+    [
+      "부산",
+      1
+    ],
+    [
+      "사건·사고",
+      1
+    ],
+    [
+      "대구",
+      1
+    ],
+    [
+      "경북",
+      1
+    ],
+    [
+      "AI·미래기술",
+      1
+    ],
+    [
+      "생활경제·소비자",
+      1
+    ]
+  ],
+  "by_embedding_model": [
+    [
+      "local-hash-v1",
+      87
+    ],
+    [
+      "(없음)",
+      83
+    ]
+  ],
+  "stream_error_by_code": [
+    [
+      "news-articles",
+      "parse",
+      "JSON_PARSE_ERROR",
+      1,
+      1
+    ],
+    [
+      "news-articles",
+      "parse",
+      "MISSING_FIELD",
+      1,
+      1
+    ],
+    [
+      "news-articles",
+      "parse",
+      "NOT_JSON_OBJECT",
+      1,
+      1
+    ],
+    [
+      "news-articles",
+      "validate",
+      "EMPTY_FIELD",
+      1,
+      1
+    ],
+    [
+      "user-events",
+      "parse",
+      "JSON_PARSE_ERROR",
+      1,
+      1
+    ],
+    [
+      "user-events",
+      "validate",
+      "INVALID_EVENT_TYPE",
+      1,
+      1
+    ]
+  ],
+  "user_event_by_type": [
+    [
+      "like",
+      1
+    ],
+    [
+      "search",
+      1
+    ],
+    [
+      "view",
+      1
+    ]
+  ],
+  "this_run_articles": [
+    {
+      "url": "https://example.com/verify/202611130310043e2a/1",
+      "title": "AI 반도체 수출 사상 최대 (정정) 202611130310043e2a",
+      "category": "IT·과학",
+      "keywords": "[\"반도체\", \"수출\", \"사상\", \"최대\", \"AI\"]",
+      "embedding_dims": 1536,
+      "embedding_model": "local-hash-v1",
+      "enrich_status": "fallback",
+      "seen_count": 3,
+      "collected_at": "2026-11-13 03:10:41+00:00",
+      "last_seen_at": "2026-11-13 03:20:41+00:00",
+      "updated_at": "2026-11-13 03:20:41+00:00",
+      "processed": true,
+      "article_id": "2e2176bf515e3eb15b466418d017222c84da5ef967ab0937076d20d54915231f"
+    },
+    {
+      "url": "https://example.com/verify/202611130310043e2a/2",
+      "title": "Parliament debates new election law 202611130310043e2a",
+      "category": "정치",
+      "keywords": "[\"election\", \"law\", \"Parliament\", \"debates\", \"202611130310043e2a\"]",
+      "embedding_dims": 1536,
+      "embedding_model": "local-hash-v1",
+      "enrich_status": "fallback",
+      "seen_count": 2,
+      "collected_at": "2026-11-13 03:10:41+00:00",
+      "last_seen_at": "2026-11-13 03:15:41+00:00",
+      "updated_at": "2026-11-13 03:10:41+00:00",
+      "processed": true,
+      "article_id": "e733daf48aa0146ac961d2268c0fa84a90c267f789d15bddff3d1301ef7f30e2"
+    },
+    {
+      "url": "https://example.com/verify/202611130310043e2a/3",
+      "title": "프로야구 한국시리즈 우승 202611130310043e2a",
+      "category": "스포츠",
+      "keywords": "[\"우승\", \"프로야구\", \"한국시리즈\", \"202611130310043e2a\", \"감독\"]",
+      "embedding_dims": 1536,
+      "embedding_model": "local-hash-v1",
+      "enrich_status": "fallback",
+      "seen_count": 2,
+      "collected_at": "2026-11-13 03:10:41+00:00",
+      "last_seen_at": "2026-11-13 03:15:41+00:00",
+      "updated_at": "2026-11-13 03:10:41+00:00",
+      "processed": true,
+      "article_id": "e02e2ad6bf39e0adf8e343249e15c56efa4663371e5d01d6d9dbf1f44f96924a"
+    },
+    {
+      "url": "https://example.com/verify/202611130310043e2a/4",
+      "title": "오류 메시지 뒤에 들어온 정상 기사 202611130310043e2a",
+      "category": "사회",
+      "keywords": "[\"메시지\", \"오류\", \"뒤에\", \"들어온\", \"정상\"]",
+      "embedding_dims": 1536,
+      "embedding_model": "local-hash-v1",
+      "enrich_status": "fallback",
+      "seen_count": 1,
+      "collected_at": "2026-11-13 03:21:41+00:00",
+      "last_seen_at": "2026-11-13 03:21:41+00:00",
+      "updated_at": "2026-11-13 03:21:41+00:00",
+      "processed": true,
+      "article_id": "2500e629b95bcdd8f85c0b44c7729bcd8fccf53a8367c73f9adf69a82d22d781"
+    }
+  ]
+}

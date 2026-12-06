@@ -1,0 +1,99 @@
+$ psql … -f postgres/verify_stream.sql   (위 실행을 모두 마친 뒤의 DB)
+1. 행 수 / 중복 URL / 가공되지 않은 행
+ total_articles | enriched_by_gms | enriched_by_default | not_processed_yet 
+----------------+-----------------+---------------------+-------------------
+              6 |               3 |                   3 |                 0
+(1 row)
+
+ url | duplicate_rows 
+-----+----------------
+(0 rows)
+
+2. 가공 결과: 분야, 키워드, 임베딩 차원·모델
+ id |                title                | source_category | category |                 keywords                 | embedding_dims |    embedding_model     | enrich_status | enrich_attempts 
+----+-------------------------------------+-----------------+----------+------------------------------------------+----------------+------------------------+---------------+-----------------
+  4 | AI 반도체 수출 사상 최대 (정정)     | 기술            | IT·과학  | ["가짜키워드", "fake-keyword"]           |           1536 | text-embedding-3-small | gms           |               1
+  6 | 발행 시각이 없는 기사               |                 | 정치     | ["가짜키워드", "fake-keyword"]           |           1536 | text-embedding-3-small | gms           |               1
+  5 | Parliament debates new election law |                 | 정치     | ["가짜키워드", "fake-keyword"]           |           1536 | text-embedding-3-small | gms           |               1
+  1 | AI 뉴스 첫 번째 (수정)              | 기술            | IT·과학  | ["AI", "수정", "정정된", "기사", "요약"] |           1536 | local-hash-v1          | fallback      |               0
+  3 | 발행 시각이 없는 기사               |                 | 미분류   | ["발행", "시각", "기사", "NULL", "저장"] |           1536 | local-hash-v1          | fallback      |               0
+  2 | 경제 뉴스 두 번째                   |                 | 미분류   | ["경제", "기사"]                         |           1536 | local-hash-v1          | fallback      |               0
+(6 rows)
+
+3. 반복·변경 입력의 흔적: 같은 URL 은 한 행, seen_count 와 updated_at 으로 구분
+ id |                title                | seen_count |         collected_at          |      last_seen_at      |          updated_at           | content_was_updated |     sources     
+----+-------------------------------------+------------+-------------------------------+------------------------+-------------------------------+---------------------+-----------------
+  1 | AI 뉴스 첫 번째 (수정)              |          3 | 2026-11-13 10:43:51.403173+09 | 2026-11-13 11:40:40+09 | 2026-11-13 11:40:40+09        | t                   | {경향신문}
+  4 | AI 반도체 수출 사상 최대 (정정)     |          3 | 2026-11-13 10:00:00+09        | 2026-11-13 10:10:00+09 | 2026-11-13 10:10:00+09        | t                   | {"스트림 검증"}
+  3 | 발행 시각이 없는 기사               |          2 | 2026-11-13 10:43:51.403173+09 | 2026-11-13 11:40:39+09 | 2026-11-13 10:43:51.403173+09 | f                   | {경향신문}
+  2 | 경제 뉴스 두 번째                   |          2 | 2026-11-13 10:43:51.403173+09 | 2026-11-13 11:40:39+09 | 2026-11-13 10:43:51.403173+09 | f                   | {경향신문}
+  5 | Parliament debates new election law |          1 | 2026-11-13 10:00:00+09        | 2026-11-13 10:00:00+09 | 2026-11-13 10:00:00+09        | f                   | {"스트림 검증"}
+  6 | 발행 시각이 없는 기사               |          1 | 2026-11-13 10:00:00+09        | 2026-11-13 10:00:00+09 | 2026-11-13 10:00:00+09        | f                   | {"스트림 검증"}
+(6 rows)
+
+4. 분야별·가공 상태별 기사 수
+ category | enrich_status | articles 
+----------+---------------+----------
+ 미분류   | fallback      |        2
+ 정치     | gms           |        2
+ IT·과학  | gms           |        1
+ IT·과학  | fallback      |        1
+(4 rows)
+
+5. 가공 실패(기본값 적용) 사유
+    reason    | articles | max_attempts 
+--------------+----------+--------------
+ GMS_DISABLED |        3 |            0
+(1 row)
+
+6. 분리된 오류 메시지 (토픽·단계·코드별)
+     topic     |  stage   |         error_code         | distinct_messages | total_seen |         last_seen_at          
+---------------+----------+----------------------------+-------------------+------------+-------------------------------
+ news-articles | parse    | JSON_PARSE_ERROR           |                 1 |          4 | 2026-11-13 11:41:02.302384+09
+ news-articles | parse    | MISSING_FIELD              |                 1 |          4 | 2026-11-13 11:41:02.305692+09
+ news-articles | parse    | NOT_JSON_OBJECT            |                 1 |          4 | 2026-11-13 11:41:02.304556+09
+ news-articles | parse    | UNSUPPORTED_SCHEMA_VERSION |                 1 |          4 | 2026-11-13 11:41:02.308947+09
+ news-articles | validate | ARTICLE_ID_MISMATCH        |                 1 |          4 | 2026-11-13 11:41:02.307884+09
+ news-articles | validate | EMPTY_FIELD                |                 1 |          4 | 2026-11-13 11:41:02.306602+09
+ user-events   | parse    | JSON_PARSE_ERROR           |                 1 |          1 | 2026-11-13 11:40:30.889234+09
+ user-events   | validate | INVALID_EVENT_TYPE         |                 1 |          1 | 2026-11-13 11:40:30.884968+09
+ user-events   | validate | MISSING_ARTICLE_URL        |                 1 |          1 | 2026-11-13 11:40:30.89606+09
+(9 rows)
+
+ id |     topic     |  stage   |         error_code         |                                      message                                      |                             raw                              
+----+---------------+----------+----------------------------+-----------------------------------------------------------------------------------+--------------------------------------------------------------
+  9 | news-articles | parse    | UNSUPPORTED_SCHEMA_VERSION | 지원하지 않는 schema_version: 2 (지원: 1)                                         | {"schema_version":2,"message_type":"news_article","article_i
+  8 | news-articles | validate | ARTICLE_ID_MISMATCH        | article_id: url의 sha256과 일치하지 않음                                          | {"schema_version":1,"message_type":"news_article","article_i
+  7 | news-articles | validate | EMPTY_FIELD                | title: 정제 후 내용이 비어 있음; published_at: ISO 8601(예: 2026-11-13T01:25:48Z) | {"schema_version":1,"message_type":"news_article","article_i
+  6 | news-articles | parse    | MISSING_FIELD              | 필수 키 누락: article_id, url, content, source, published_at, collected_at        | {"schema_version":1,"title":"필수 키가 빠진 메시지"}
+  5 | news-articles | parse    | NOT_JSON_OBJECT            | 최상위가 JSON 객체가 아님: list                                                   | [1, 2, 3]
+  4 | news-articles | parse    | JSON_PARSE_ERROR           | JSON 파싱 실패: Expecting value: line 1 column 1 (char 0)                         | this is not json
+  3 | user-events   | validate | MISSING_ARTICLE_URL        | article_url: view 이벤트에 필요함                                                 | {"schema_version":1,"message_type":"user_event","event_id":"
+  2 | user-events   | parse    | JSON_PARSE_ERROR           | JSON 파싱 실패: Expecting property name enclosed in double quotes: line 1         | {not json
+  1 | user-events   | validate | INVALID_EVENT_TYPE         | event_type: 'purchase' (허용: view, click, like, bookmark, share, search          | {"schema_version":1,"message_type":"user_event","event_id":"
+(9 rows)
+
+7. 사용자 이벤트 (F706): 종류별 건수와 최근 이벤트
+ event_type | events | users 
+------------+--------+-------
+ click      |      1 |     1
+ like       |      1 |     1
+ search     |      1 |     1
+ view       |      1 |     1
+(4 rows)
+
+    event_id     | user_id  | event_type |      occurred_at       |          article_title          
+-----------------+----------+------------+------------------------+---------------------------------
+ evt-sample-0004 | user-002 | search     | 2026-11-13 10:22:00+09 | 
+ evt-sample-0003 | user-002 | click      | 2026-11-13 10:21:00+09 | Parliament debates new electio
+ evt-sample-0001 | user-001 | view       | 2026-11-13 10:20:00+09 | AI 반도체 수출 사상 최대 (정정)
+ evt-sample-0002 | user-001 | like       | 2026-11-13 10:20:00+09 | AI 반도체 수출 사상 최대 (정정)
+(4 rows)
+
+8. 임베딩 활용 예: 가장 최근 기사와 비슷한 기사 (같은 모델로 만든 벡터끼리만 비교)
+ id |         title         | category | cosine_similarity 
+----+-----------------------+----------+-------------------
+  2 | 경제 뉴스 두 번째     | 미분류   |            0.3300
+  3 | 발행 시각이 없는 기사 | 미분류   |            0.0848
+(2 rows)
+

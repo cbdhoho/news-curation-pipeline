@@ -1,0 +1,637 @@
+{
+  "base_date": "2026-11-26",
+  "basis": {
+    "average_over": "기준일보다 앞선 날짜 중 일간 결과가 있는 날짜의 평균 (빈 입력은 0건, 결과 없음은 제외)",
+    "keyword_min_count": 2,
+    "previous_day": "2026-11-25",
+    "time_column": "collected_at"
+  },
+  "category_by_date": [
+    {
+      "article_count": 0,
+      "category": "IT·과학",
+      "date": "2026-11-23",
+      "share": 0.0
+    },
+    {
+      "article_count": 0,
+      "category": "경제",
+      "date": "2026-11-23",
+      "share": 0.0
+    },
+    {
+      "article_count": 0,
+      "category": "국제",
+      "date": "2026-11-23",
+      "share": 0.0
+    },
+    {
+      "article_count": 0,
+      "category": "문화·생활",
+      "date": "2026-11-23",
+      "share": 0.0
+    },
+    {
+      "article_count": 0,
+      "category": "미분류",
+      "date": "2026-11-23",
+      "share": 0.0
+    },
+    {
+      "article_count": 0,
+      "category": "사회",
+      "date": "2026-11-23",
+      "share": 0.0
+    },
+    {
+      "article_count": 0,
+      "category": "스포츠",
+      "date": "2026-11-23",
+      "share": 0.0
+    },
+    {
+      "article_count": 0,
+      "category": "연예",
+      "date": "2026-11-23",
+      "share": 0.0
+    },
+    {
+      "article_count": 0,
+      "category": "정치",
+      "date": "2026-11-23",
+      "share": 0.0
+    },
+    {
+      "article_count": 5,
+      "category": "IT·과학",
+      "date": "2026-11-24",
+      "share": 0.125
+    },
+    {
+      "article_count": 8,
+      "category": "경제",
+      "date": "2026-11-24",
+      "share": 0.2
+    },
+    {
+      "article_count": 5,
+      "category": "국제",
+      "date": "2026-11-24",
+      "share": 0.125
+    },
+    {
+      "article_count": 5,
+      "category": "문화·생활",
+      "date": "2026-11-24",
+      "share": 0.125
+    },
+    {
+      "article_count": 3,
+      "category": "미분류",
+      "date": "2026-11-24",
+      "share": 0.075
+    },
+    {
+      "article_count": 0,
+      "category": "사회",
+      "date": "2026-11-24",
+      "share": 0.0
+    },
+    {
+      "article_count": 6,
+      "category": "스포츠",
+      "date": "2026-11-24",
+      "share": 0.15
+    },
+    {
+      "article_count": 1,
+      "category": "연예",
+      "date": "2026-11-24",
+      "share": 0.025
+    },
+    {
+      "article_count": 7,
+      "category": "정치",
+      "date": "2026-11-24",
+      "share": 0.175
+    },
+    {
+      "article_count": 3,
+      "category": "IT·과학",
+      "date": "2026-11-25",
+      "share": 0.0667
+    },
+    {
+      "article_count": 1,
+      "category": "경제",
+      "date": "2026-11-25",
+      "share": 0.0222
+    },
+    {
+      "article_count": 4,
+      "category": "국제",
+      "date": "2026-11-25",
+      "share": 0.0889
+    },
+    {
+      "article_count": 15,
+      "category": "문화·생활",
+      "date": "2026-11-25",
+      "share": 0.3333
+    },
+    {
+      "article_count": 3,
+      "category": "미분류",
+      "date": "2026-11-25",
+      "share": 0.0667
+    },
+    {
+      "article_count": 4,
+      "category": "사회",
+      "date": "2026-11-25",
+      "share": 0.0889
+    },
+    {
+      "article_count": 2,
+      "category": "스포츠",
+      "date": "2026-11-25",
+      "share": 0.0444
+    },
+    {
+      "article_count": 3,
+      "category": "연예",
+      "date": "2026-11-25",
+      "share": 0.0667
+    },
+    {
+      "article_count": 10,
+      "category": "정치",
+      "date": "2026-11-25",
+      "share": 0.2222
+    },
+    {
+      "article_count": 8,
+      "category": "IT·과학",
+      "date": "2026-11-26",
+      "share": 0.16
+    },
+    {
+      "article_count": 4,
+      "category": "경제",
+      "date": "2026-11-26",
+      "share": 0.08
+    },
+    {
+      "article_count": 5,
+      "category": "국제",
+      "date": "2026-11-26",
+      "share": 0.1
+    },
+    {
+      "article_count": 6,
+      "category": "문화·생활",
+      "date": "2026-11-26",
+      "share": 0.12
+    },
+    {
+      "article_count": 3,
+      "category": "미분류",
+      "date": "2026-11-26",
+      "share": 0.06
+    },
+    {
+      "article_count": 11,
+      "category": "사회",
+      "date": "2026-11-26",
+      "share": 0.22
+    },
+    {
+      "article_count": 9,
+      "category": "스포츠",
+      "date": "2026-11-26",
+      "share": 0.18
+    },
+    {
+      "article_count": 1,
+      "category": "연예",
+      "date": "2026-11-26",
+      "share": 0.02
+    },
+    {
+      "article_count": 3,
+      "category": "정치",
+      "date": "2026-11-26",
+      "share": 0.06
+    }
+  ],
+  "category_change": [
+    {
+      "base_count": 11,
+      "base_share": 0.22,
+      "category": "사회",
+      "delta": 7,
+      "delta_vs_avg": 9.67,
+      "prev_avg": 1.33,
+      "prev_count": 4,
+      "share_delta_pp": 13.11
+    },
+    {
+      "base_count": 9,
+      "base_share": 0.18,
+      "category": "스포츠",
+      "delta": 7,
+      "delta_vs_avg": 6.33,
+      "prev_avg": 2.67,
+      "prev_count": 2,
+      "share_delta_pp": 13.56
+    },
+    {
+      "base_count": 8,
+      "base_share": 0.16,
+      "category": "IT·과학",
+      "delta": 5,
+      "delta_vs_avg": 5.33,
+      "prev_avg": 2.67,
+      "prev_count": 3,
+      "share_delta_pp": 9.33
+    },
+    {
+      "base_count": 4,
+      "base_share": 0.08,
+      "category": "경제",
+      "delta": 3,
+      "delta_vs_avg": 1.0,
+      "prev_avg": 3.0,
+      "prev_count": 1,
+      "share_delta_pp": 5.78
+    },
+    {
+      "base_count": 5,
+      "base_share": 0.1,
+      "category": "국제",
+      "delta": 1,
+      "delta_vs_avg": 2.0,
+      "prev_avg": 3.0,
+      "prev_count": 4,
+      "share_delta_pp": 1.11
+    },
+    {
+      "base_count": 3,
+      "base_share": 0.06,
+      "category": "미분류",
+      "delta": 0,
+      "delta_vs_avg": 1.0,
+      "prev_avg": 2.0,
+      "prev_count": 3,
+      "share_delta_pp": -0.67
+    },
+    {
+      "base_count": 1,
+      "base_share": 0.02,
+      "category": "연예",
+      "delta": -2,
+      "delta_vs_avg": -0.33,
+      "prev_avg": 1.33,
+      "prev_count": 3,
+      "share_delta_pp": -4.67
+    },
+    {
+      "base_count": 3,
+      "base_share": 0.06,
+      "category": "정치",
+      "delta": -7,
+      "delta_vs_avg": -2.67,
+      "prev_avg": 5.67,
+      "prev_count": 10,
+      "share_delta_pp": -16.22
+    },
+    {
+      "base_count": 6,
+      "base_share": 0.12,
+      "category": "문화·생활",
+      "delta": -9,
+      "delta_vs_avg": -0.67,
+      "prev_avg": 6.67,
+      "prev_count": 15,
+      "share_delta_pp": -21.33
+    }
+  ],
+  "category_order": [
+    "정치",
+    "경제",
+    "사회",
+    "국제",
+    "IT·과학",
+    "문화·생활",
+    "스포츠",
+    "연예",
+    "미분류"
+  ],
+  "checks": {
+    "all_available_dates_match_db": true,
+    "mismatched_dates": [],
+    "missing_dates": [
+      "2026-11-20",
+      "2026-11-21",
+      "2026-11-22"
+    ],
+    "missing_dates_with_data": []
+  },
+  "dates": [
+    {
+      "date": "2026-11-20",
+      "db_count": 0,
+      "input_count": null,
+      "matches_db": null,
+      "metrics_hash": null,
+      "result": "MISSING"
+    },
+    {
+      "date": "2026-11-21",
+      "db_count": 0,
+      "input_count": null,
+      "matches_db": null,
+      "metrics_hash": null,
+      "result": "MISSING"
+    },
+    {
+      "date": "2026-11-22",
+      "db_count": 0,
+      "input_count": null,
+      "matches_db": null,
+      "metrics_hash": null,
+      "result": "MISSING"
+    },
+    {
+      "date": "2026-11-23",
+      "db_count": 0,
+      "input_count": 0,
+      "matches_db": true,
+      "metrics_hash": "d3b5bc6551959f382e5b4a83ffc8eed6fcbaac5b10b7c4ea287be0ed3a5a20a0",
+      "result": "EMPTY"
+    },
+    {
+      "date": "2026-11-24",
+      "db_count": 40,
+      "input_count": 40,
+      "matches_db": true,
+      "metrics_hash": "dab4ef20dc278a6257c120de1c609cbe5af774a3f11beaf9b469002aad47e3cf",
+      "result": "OK"
+    },
+    {
+      "date": "2026-11-25",
+      "db_count": 45,
+      "input_count": 45,
+      "matches_db": true,
+      "metrics_hash": "0def3659d256d57351b431bb4b4dbdc323d54fd12c6bff0656089d27cf47e518",
+      "result": "OK"
+    },
+    {
+      "date": "2026-11-26",
+      "db_count": 50,
+      "input_count": 50,
+      "matches_db": true,
+      "metrics_hash": "5723e3acfcdc0259194a58d2d340a363e57f859460b2919a404d5692953c1171",
+      "result": "OK"
+    }
+  ],
+  "default_category": "미분류",
+  "keyword_trend": [
+    {
+      "counts": {
+        "2026-11-23": 0,
+        "2026-11-24": 0,
+        "2026-11-25": 3,
+        "2026-11-26": 6
+      },
+      "keyword": "교통"
+    },
+    {
+      "counts": {
+        "2026-11-23": 0,
+        "2026-11-24": 5,
+        "2026-11-25": 2,
+        "2026-11-26": 6
+      },
+      "keyword": "리그"
+    },
+    {
+      "counts": {
+        "2026-11-23": 0,
+        "2026-11-24": 0,
+        "2026-11-25": 2,
+        "2026-11-26": 6
+      },
+      "keyword": "의료"
+    },
+    {
+      "counts": {
+        "2026-11-23": 0,
+        "2026-11-24": 3,
+        "2026-11-25": 8,
+        "2026-11-26": 5
+      },
+      "keyword": "건강"
+    },
+    {
+      "counts": {
+        "2026-11-23": 0,
+        "2026-11-24": 0,
+        "2026-11-25": 0,
+        "2026-11-26": 5
+      },
+      "keyword": "교육"
+    },
+    {
+      "counts": {
+        "2026-11-23": 0,
+        "2026-11-24": 0,
+        "2026-11-25": 2,
+        "2026-11-26": 5
+      },
+      "keyword": "복지"
+    },
+    {
+      "counts": {
+        "2026-11-23": 0,
+        "2026-11-24": 4,
+        "2026-11-25": 1,
+        "2026-11-26": 5
+      },
+      "keyword": "올림픽"
+    },
+    {
+      "counts": {
+        "2026-11-23": 0,
+        "2026-11-24": 3,
+        "2026-11-25": 0,
+        "2026-11-26": 5
+      },
+      "keyword": "우승"
+    },
+    {
+      "counts": {
+        "2026-11-23": 0,
+        "2026-11-24": 2,
+        "2026-11-25": 0,
+        "2026-11-26": 4
+      },
+      "keyword": "감독"
+    },
+    {
+      "counts": {
+        "2026-11-23": 0,
+        "2026-11-24": 0,
+        "2026-11-25": 1,
+        "2026-11-26": 4
+      },
+      "keyword": "노동"
+    },
+    {
+      "counts": {
+        "2026-11-23": 0,
+        "2026-11-24": 2,
+        "2026-11-25": 3,
+        "2026-11-26": 4
+      },
+      "keyword": "무역 협상"
+    },
+    {
+      "counts": {
+        "2026-11-23": 0,
+        "2026-11-24": 2,
+        "2026-11-25": 2,
+        "2026-11-26": 4
+      },
+      "keyword": "야구"
+    },
+    {
+      "counts": {
+        "2026-11-23": 0,
+        "2026-11-24": 3,
+        "2026-11-25": 0,
+        "2026-11-26": 4
+      },
+      "keyword": "축구"
+    },
+    {
+      "counts": {
+        "2026-11-23": 0,
+        "2026-11-24": 2,
+        "2026-11-25": 0,
+        "2026-11-26": 4
+      },
+      "keyword": "환율"
+    },
+    {
+      "counts": {
+        "2026-11-23": 0,
+        "2026-11-24": 2,
+        "2026-11-25": 0,
+        "2026-11-26": 3
+      },
+      "keyword": "금리"
+    }
+  ],
+  "metrics_hash": "dc9aea09db8519a011de3072f4b07b4e04b0239b3cb5e67aa428bd17297ccbbf",
+  "new_keywords": [
+    {
+      "base_count": 5,
+      "delta": 5.0,
+      "keyword": "교육",
+      "prev_avg": 0.0
+    },
+    {
+      "base_count": 3,
+      "delta": 3.0,
+      "keyword": "법원",
+      "prev_avg": 0.0
+    }
+  ],
+  "period": {
+    "days": 7,
+    "end_date": "2026-11-26",
+    "start_date": "2026-11-20"
+  },
+  "report_type": "news_period_comparison",
+  "rising_keywords": [
+    {
+      "base_count": 6,
+      "delta": 5.33,
+      "keyword": "의료",
+      "prev_avg": 0.67
+    },
+    {
+      "base_count": 6,
+      "delta": 5.0,
+      "keyword": "교통",
+      "prev_avg": 1.0
+    },
+    {
+      "base_count": 5,
+      "delta": 5.0,
+      "keyword": "교육",
+      "prev_avg": 0.0
+    },
+    {
+      "base_count": 5,
+      "delta": 4.33,
+      "keyword": "복지",
+      "prev_avg": 0.67
+    },
+    {
+      "base_count": 5,
+      "delta": 4.0,
+      "keyword": "우승",
+      "prev_avg": 1.0
+    },
+    {
+      "base_count": 6,
+      "delta": 3.67,
+      "keyword": "리그",
+      "prev_avg": 2.33
+    },
+    {
+      "base_count": 4,
+      "delta": 3.67,
+      "keyword": "노동",
+      "prev_avg": 0.33
+    },
+    {
+      "base_count": 4,
+      "delta": 3.33,
+      "keyword": "감독",
+      "prev_avg": 0.67
+    },
+    {
+      "base_count": 4,
+      "delta": 3.33,
+      "keyword": "환율",
+      "prev_avg": 0.67
+    },
+    {
+      "base_count": 5,
+      "delta": 3.33,
+      "keyword": "올림픽",
+      "prev_avg": 1.67
+    }
+  ],
+  "run": {
+    "generated_at": "2026-11-27T03:23:43Z",
+    "run_id": "manual__2026-11-27T00:00:00+09:00",
+    "spark_app_id": "app-20261127122329-0029",
+    "spark_master": "spark://127.0.0.1:7077"
+  },
+  "schema_version": 1,
+  "status": "OK",
+  "timezone": "Asia/Seoul",
+  "totals": {
+    "base": 50,
+    "delta": 5,
+    "delta_pct": 11.1,
+    "delta_vs_avg": 21.67,
+    "prev_avg": 28.33,
+    "prev_days": 3,
+    "previous_day": 45
+  }
+}

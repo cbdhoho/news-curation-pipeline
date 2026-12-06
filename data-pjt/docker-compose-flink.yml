@@ -1,0 +1,88 @@
+# Flink 실행 환경 (7회차): JobManager · TaskManager + Consumer Job 제출
+#
+#   docker compose -f docker-compose-flink.yml up -d --build
+#   docker compose -f docker-compose-flink.yml logs -f job-submitter     # Job 제출 결과
+#   docker compose -f docker-compose-flink.yml logs -f taskmanager       # 처리 로그 ([news-articles] inserted ...)
+#   Flink UI: http://localhost:8081
+#
+# PostgreSQL(docker-compose-postgres.yml)과 Kafka(docker-compose-kafka.yml)를 먼저 올린다.
+# 세 파일은 같은 외부 네트워크(de_net)를 쓰므로 서비스 이름(postgres, kafka, jobmanager)으로 통신한다.
+name: data-pjt-flink
+
+x-flink-common: &flink-common
+  image: data-pjt-flink:1.20
+  build:
+    context: .
+    dockerfile: consumer/Dockerfile
+    args:
+      FLINK_IMAGE: ${FLINK_IMAGE:-flink:1.20.5-java17}
+      KAFKA_CONNECTOR_VERSION: ${FLINK_KAFKA_CONNECTOR_VERSION:-3.4.0-1.20}
+  env_file: .env
+  environment:
+    # 컨테이너 안에서는 서비스 이름으로 접속한다 (.env 의 localhost 값을 덮어씀).
+    POSTGRES_HOST: postgres
+    POSTGRES_PORT: "5432"
+    KAFKA_BOOTSTRAP_SERVERS: kafka:19092
+    FLINK_JOBMANAGER: jobmanager:8081
+    FLINK_PROPERTIES: |
+      jobmanager.rpc.address: jobmanager
+      rest.address: jobmanager
+      taskmanager.numberOfTaskSlots: 4
+      parallelism.default: 1
+      jobmanager.memory.process.size: 1200m
+      taskmanager.memory.process.size: 2000m
+      state.backend.type: hashmap
+      state.checkpoints.dir: file:///opt/flink/checkpoints
+      restart-strategy.type: exponential-delay
+      restart-strategy.exponential-delay.initial-backoff: 5s
+      restart-strategy.exponential-delay.max-backoff: 1min
+  volumes:
+    # 코드를 이미지에도 넣지만(Dockerfile COPY), 마운트해 두면 수정 후 Job만 다시 제출하면 된다.
+    - ./consumer:/opt/pipeline/consumer:ro
+    - ./config:/opt/pipeline/config:ro
+    - ./postgres:/opt/pipeline/postgres:ro
+    - ./tests/fixtures:/opt/pipeline/tests/fixtures:ro
+    - flink_checkpoints:/opt/flink/checkpoints
+
+services:
+  jobmanager:
+    <<: *flink-common
+    command: jobmanager
+    ports:
+      - "${FLINK_UI_PORT:-8081}:8081"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8081/overview', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 15s
+    restart: unless-stopped
+
+  taskmanager:
+    <<: *flink-common
+    command: taskmanager
+    depends_on:
+      jobmanager:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Consumer Job 연결: 클러스터가 준비되면 뉴스·이벤트 Job을 각각 제출하고 종료한다.
+  # 이미 실행 중인 Job은 다시 제출하지 않는다. (자동 제출은 한 가지 방법일 뿐이며,
+  # `docker compose -f docker-compose-flink.yml exec jobmanager flink run -d -py ...` 로 직접 제출해도 된다.)
+  job-submitter:
+    <<: *flink-common
+    command: ["python", "/opt/pipeline/consumer/submit_jobs.py"]
+    depends_on:
+      jobmanager:
+        condition: service_healthy
+      taskmanager:
+        condition: service_started
+    restart: "no"
+
+volumes:
+  flink_checkpoints:
+
+networks:
+  default:
+    name: ${DOCKER_NETWORK:-de_net}
+    external: true

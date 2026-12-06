@@ -1,0 +1,6 @@
+# 호스트 PC에서 Producer·검증 스크립트를 실행할 때 필요한 의존성.
+# (Flink Consumer의 의존성은 consumer/Dockerfile 이 이미지 안에 설치한다.)
+psycopg2-binary==2.9.10
+kafka-python==3.0.13
+# 8회차: Windows 에는 시간대 DB 가 없어 zoneinfo("Asia/Seoul") 가 실패한다. 배치 테스트를 호스트에서 돌릴 때 필요.
+tzdata>=2024.1; sys_platform == "win32"

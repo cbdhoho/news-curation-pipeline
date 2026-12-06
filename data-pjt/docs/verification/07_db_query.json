@@ -1,0 +1,134 @@
+{
+  "article_count": 85,
+  "duplicate_url_groups": 0,
+  "missing_required_rows": 0,
+  "run_count": 4,
+  "latest_articles": [
+    [
+      53,
+      "BBC News",
+      "Russell Brand found guilty of rape and sexual assault",
+      "https://www.bbc.co.uk/news/articles/ckyvrze96y70o?at_medium=RSS&at_campaign=rss",
+      "2026-11-06T02:21:20+00:00",
+      "2026-11-06T04:34:42.011464+00:00",
+      "2026-11-06T04:34:43.918100+00:00",
+      2,
+      [
+        "BBC News"
+      ]
+    ],
+    [
+      51,
+      "BBC News",
+      "Global tech stocks plunge as US midterms add to AI slowdown fears",
+      "https://www.bbc.co.uk/news/articles/cmn04705rd8jo?at_medium=RSS&at_campaign=rss",
+      "2026-11-06T02:57:24+00:00",
+      "2026-11-06T04:34:42.011464+00:00",
+      "2026-11-06T04:34:43.918100+00:00",
+      2,
+      [
+        "BBC News"
+      ]
+    ],
+    [
+      52,
+      "BBC News",
+      "Met chief warns policing 'heading for failure' without reform",
+      "https://www.bbc.co.uk/news/articles/cvglww2r307ko?at_medium=RSS&at_campaign=rss",
+      "2026-11-06T01:13:53+00:00",
+      "2026-11-06T04:34:42.011464+00:00",
+      "2026-11-06T04:34:43.918100+00:00",
+      2,
+      [
+        "BBC News"
+      ]
+    ],
+    [
+      54,
+      "BBC News",
+      "Firms told to publish salaries in job adverts ahead of new law",
+      "https://www.bbc.co.uk/news/articles/cmd9343z3zw2o?at_medium=RSS&at_campaign=rss",
+      "2026-11-05T22:32:02+00:00",
+      "2026-11-06T04:34:42.011464+00:00",
+      "2026-11-06T04:34:43.918100+00:00",
+      2,
+      [
+        "BBC News"
+      ]
+    ],
+    [
+      55,
+      "BBC News",
+      "California governor commutes sentences for state's 548 death row inmates",
+      "https://www.bbc.co.uk/news/articles/cqrkyyd2j8mvo?at_medium=RSS&at_campaign=rss",
+      "2026-11-05T23:09:33+00:00",
+      "2026-11-06T04:34:42.011464+00:00",
+      "2026-11-06T04:34:43.918100+00:00",
+      2,
+      [
+        "BBC News"
+      ]
+    ]
+  ],
+  "source_counts": [
+    [
+      "경향신문",
+      50
+    ],
+    [
+      "BBC News",
+      35
+    ]
+  ],
+  "latest_runs": [
+    [
+      "BBC News",
+      "success",
+      35,
+      0,
+      0,
+      35,
+      0,
+      0,
+      "2026-11-06T04:34:43.760675+00:00",
+      null
+    ],
+    [
+      "경향신문",
+      "success",
+      50,
+      0,
+      0,
+      50,
+      0,
+      0,
+      "2026-11-06T04:34:43.545190+00:00",
+      null
+    ],
+    [
+      "BBC News",
+      "success",
+      35,
+      35,
+      0,
+      0,
+      0,
+      0,
+      "2026-11-06T04:34:41.844288+00:00",
+      null
+    ],
+    [
+      "경향신문",
+      "success",
+      50,
+      50,
+      0,
+      0,
+      0,
+      0,
+      "2026-11-06T04:34:41.553048+00:00",
+      null
+    ]
+  ],
+  "multi_source_articles": 0
+}

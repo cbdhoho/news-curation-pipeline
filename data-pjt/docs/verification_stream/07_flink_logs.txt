@@ -1,0 +1,72 @@
+$ docker compose -f docker-compose-flink.yml logs --no-color --tail 400 taskmanager job-submitter
+job-submitter-1  | [job-submitter] Flink 준비 완료 taskmanagers=1 slots=4 version=1.20.5
+job-submitter-1  | [job-submitter] Kafka 연결 확인 kafka:19092
+job-submitter-1  | [job-submitter] PostgreSQL 연결 확인 postgres:5432
+job-submitter-1  | [job-submitter] news-article-pipeline: 제출
+job-submitter-1  | WARNING: Unknown module: jdk.compiler specified to --add-exports
+job-submitter-1  | WARNING: Unknown module: jdk.compiler specified to --add-exports
+job-submitter-1  | WARNING: Unknown module: jdk.compiler specified to --add-exports
+job-submitter-1  | WARNING: Unknown module: jdk.compiler specified to --add-exports
+job-submitter-1  | WARNING: Unknown module: jdk.compiler specified to --add-exports
+job-submitter-1  | 2026-11-13 03:10:30,576 INFO    consumer.flink_job Job 설정 pipeline=news {"kafka": "kafka:19092", "topics": ["news-articles", "user-events"], "postgres": "newsuser@postgres:5432/news", "enrich_mode": "auto", "gms_enabled": false, "gms_base_url": null, "gms_models": null, "parallelism": 1, "checkpoint_interval_ms": 10000, "state_ttl_hours": 168}
+job-submitter-1  | /usr/local/lib/python3.10/dist-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+job-submitter-1  |   import pkg_resources
+job-submitter-1  | 2026-11-13 03:10:31,267 INFO    apache_beam.typehints.native_type_compatibility Using Any for unsupported type: typing.Sequence[~T]
+job-submitter-1  | 2026-11-13 03:10:31,331 INFO    apache_beam.io.gcp.bigquery No module named google.cloud.bigquery_storage_v1. As a result, the ReadFromBigQuery transform *CANNOT* be used with `method=DIRECT_READ`.
+job-submitter-1  | Job has been submitted with JobID 0521ba6da3385c7fd57e5878c2431249
+job-submitter-1  | [job-submitter] user-event-pipeline: 제출
+job-submitter-1  | WARNING: Unknown module: jdk.compiler specified to --add-exports
+job-submitter-1  | WARNING: Unknown module: jdk.compiler specified to --add-exports
+job-submitter-1  | WARNING: Unknown module: jdk.compiler specified to --add-exports
+job-submitter-1  | WARNING: Unknown module: jdk.compiler specified to --add-exports
+job-submitter-1  | WARNING: Unknown module: jdk.compiler specified to --add-exports
+job-submitter-1  | 2026-11-13 03:10:35,670 INFO    consumer.flink_job Job 설정 pipeline=events {"kafka": "kafka:19092", "topics": ["news-articles", "user-events"], "postgres": "newsuser@postgres:5432/news", "enrich_mode": "auto", "gms_enabled": false, "gms_base_url": null, "gms_models": null, "parallelism": 1, "checkpoint_interval_ms": 10000, "state_ttl_hours": 168}
+job-submitter-1  | /usr/local/lib/python3.10/dist-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+job-submitter-1  |   import pkg_resources
+job-submitter-1  | 2026-11-13 03:10:36,380 INFO    apache_beam.typehints.native_type_compatibility Using Any for unsupported type: typing.Sequence[~T]
+job-submitter-1  | 2026-11-13 03:10:36,447 INFO    apache_beam.io.gcp.bigquery No module named google.cloud.bigquery_storage_v1. As a result, the ReadFromBigQuery transform *CANNOT* be used with `method=DIRECT_READ`.
+job-submitter-1  | Job has been submitted with JobID 5af51cf87f55232ab6086eb405e48b33
+job-submitter-1  | [job-submitter] news-article-pipeline: RUNNING
+job-submitter-1  | [job-submitter] user-event-pipeline: RUNNING
+job-submitter-1  | [job-submitter] 모든 Job이 RUNNING 상태입니다.
+taskmanager-1    | 2026-11-13 03:10:44,150 INFO  /opt/pipeline/consumer/flink_job.py:206                      [] - [news-articles] inserted action=new category=정치 status=fallback keywords=["election", "law", "Parliament", "debates", "202611130310043e2a"] url=https://example.com/verify/202611130310043e2a/2
+taskmanager-1    | 2026-11-13 03:10:44,156 INFO  /opt/pipeline/consumer/flink_job.py:206                      [] - [news-articles] inserted action=new category=스포츠 status=fallback keywords=["우승", "프로야구", "한국시리즈", "202611130310043e2a", "감독"] url=https://example.com/verify/202611130310043e2a/3
+taskmanager-1    | 2026-11-13 03:10:44,165 INFO  /opt/pipeline/consumer/flink_job.py:206                      [] - [news-articles] inserted action=new category=IT·과학 status=fallback keywords=["반도체", "수출", "사상", "최대", "AI"] url=https://example.com/verify/202611130310043e2a/1
+taskmanager-1    | [news-articles] inserted action=new category=정치 status=fallback keywords=["election", "law", "Parliament", "debates", "202611130310043e2a"] url=https://example.com/verify/202611130310043e2a/2
+taskmanager-1    | [news-articles] inserted action=new category=스포츠 status=fallback keywords=["우승", "프로야구", "한국시리즈", "202611130310043e2a", "감독"] url=https://example.com/verify/202611130310043e2a/3
+taskmanager-1    | [news-articles] inserted action=new category=IT·과학 status=fallback keywords=["반도체", "수출", "사상", "최대", "AI"] url=https://example.com/verify/202611130310043e2a/1
+taskmanager-1    | 2026-11-13 03:10:46,150 INFO  /opt/pipeline/consumer/flink_job.py:85                       [] - [news-articles] 검증 통과 url=https://example.com/verify/202611130310043e2a/2
+taskmanager-1    | 2026-11-13 03:10:46,150 INFO  /opt/pipeline/consumer/flink_job.py:85                       [] - [news-articles] 검증 통과 url=https://example.com/verify/202611130310043e2a/3
+taskmanager-1    | 2026-11-13 03:10:46,151 INFO  /opt/pipeline/consumer/flink_job.py:85                       [] - [news-articles] 검증 통과 url=https://example.com/verify/202611130310043e2a/1
+taskmanager-1    | 2026-11-13 03:10:48,147 INFO  /opt/pipeline/consumer/flink_job.py:206                      [] - [news-articles] unchanged action=unchanged url=https://example.com/verify/202611130310043e2a/2
+taskmanager-1    | [news-articles] unchanged action=unchanged url=https://example.com/verify/202611130310043e2a/2
+taskmanager-1    | 2026-11-13 03:10:48,154 INFO  /opt/pipeline/consumer/flink_job.py:206                      [] - [news-articles] unchanged action=unchanged url=https://example.com/verify/202611130310043e2a/3
+taskmanager-1    | 2026-11-13 03:10:48,162 INFO  /opt/pipeline/consumer/flink_job.py:206                      [] - [news-articles] unchanged action=unchanged url=https://example.com/verify/202611130310043e2a/1
+taskmanager-1    | [news-articles] unchanged action=unchanged url=https://example.com/verify/202611130310043e2a/3
+taskmanager-1    | [news-articles] unchanged action=unchanged url=https://example.com/verify/202611130310043e2a/1
+taskmanager-1    | 2026-11-13 03:10:50,149 INFO  /opt/pipeline/consumer/flink_job.py:85                       [] - [news-articles] 검증 통과 url=https://example.com/verify/202611130310043e2a/1
+taskmanager-1    | [news-articles] updated action=changed category=IT·과학 status=fallback keywords=["반도체", "수출", "사상", "최대", "AI"] url=https://example.com/verify/202611130310043e2a/1
+taskmanager-1    | 2026-11-13 03:10:52,145 INFO  /opt/pipeline/consumer/flink_job.py:206                      [] - [news-articles] updated action=changed category=IT·과학 status=fallback keywords=["반도체", "수출", "사상", "최대", "AI"] url=https://example.com/verify/202611130310043e2a/1
+taskmanager-1    | 2026-11-13 03:10:55,150 INFO  /opt/pipeline/consumer/flink_job.py:85                       [] - [news-articles] 검증 통과 url=https://example.com/verify/202611130310043e2a/4
+taskmanager-1    | 2026-11-13 03:10:56,853 WARN  /opt/pipeline/consumer/flink_job.py:300                      [] - [news-articles] error recorded stage=parse code=JSON_PARSE_ERROR detail=JSON 파싱 실패: Expecting value: line 1 column 1 (char 0) 
+taskmanager-1    | 2026-11-13 03:10:56,861 WARN  /opt/pipeline/consumer/flink_job.py:300                      [] - [news-articles] error recorded stage=parse code=NOT_JSON_OBJECT detail=최상위가 JSON 객체가 아님: list 
+taskmanager-1    | 2026-11-13 03:10:56,868 WARN  /opt/pipeline/consumer/flink_job.py:300                      [] - [news-articles] error recorded stage=parse code=MISSING_FIELD detail=필수 키 누락: article_id, url, content, source, published_at, collected_at 
+taskmanager-1    | [news-articles] error recorded stage=parse code=JSON_PARSE_ERROR detail=JSON 파싱 실패: Expecting value: line 1 column 1 (char 0)
+taskmanager-1    | 2026-11-13 03:10:56,878 WARN  /opt/pipeline/consumer/flink_job.py:300                      [] - [news-articles] error recorded stage=validate code=EMPTY_FIELD detail=title: 정제 후 내용이 비어 있음; published_at: ISO 8601(예: 2026-11-13T01:25:48Z) 형식이 아니거나 시간대가 없음 
+taskmanager-1    | [news-articles] error recorded stage=parse code=NOT_JSON_OBJECT detail=최상위가 JSON 객체가 아님: list
+taskmanager-1    | [news-articles] error recorded stage=parse code=MISSING_FIELD detail=필수 키 누락: article_id, url, content, source, published_at, collected_at
+taskmanager-1    | [news-articles] error recorded stage=validate code=EMPTY_FIELD detail=title: 정제 후 내용이 비어 있음; published_at: ISO 8601(예: 2026-11-13T01:25:48Z) 형식이 아니거나 시간대가 없음
+taskmanager-1    | 2026-11-13 03:10:57,145 INFO  /opt/pipeline/consumer/flink_job.py:206                      [] - [news-articles] inserted action=new category=사회 status=fallback keywords=["메시지", "오류", "뒤에", "들어온", "정상"] url=https://example.com/verify/202611130310043e2a/4
+taskmanager-1    | [news-articles] inserted action=new category=사회 status=fallback keywords=["메시지", "오류", "뒤에", "들어온", "정상"] url=https://example.com/verify/202611130310043e2a/4
+taskmanager-1    | 2026-11-13 03:10:59,544 INFO  /opt/pipeline/consumer/flink_job.py:267                      [] - [user-events] inserted event_id=verify-202611130310043e2a-1 user=verify-user type=view
+taskmanager-1    | 2026-11-13 03:10:59,545 INFO  /opt/pipeline/consumer/flink_job.py:267                      [] - [user-events] duplicate event_id=verify-202611130310043e2a-1 user=verify-user type=view
+taskmanager-1    | 2026-11-13 03:10:59,553 INFO  /opt/pipeline/consumer/flink_job.py:267                      [] - [user-events] inserted event_id=verify-202611130310043e2a-2 user=verify-user type=like
+taskmanager-1    | [user-events] inserted event_id=verify-202611130310043e2a-1 user=verify-user type=view
+taskmanager-1    | 2026-11-13 03:10:59,560 INFO  /opt/pipeline/consumer/flink_job.py:267                      [] - [user-events] inserted event_id=verify-202611130310043e2a-3 user=verify-user type=search
+taskmanager-1    | [user-events] duplicate event_id=verify-202611130310043e2a-1 user=verify-user type=view
+taskmanager-1    | [user-events] inserted event_id=verify-202611130310043e2a-2 user=verify-user type=like
+taskmanager-1    | [user-events] inserted event_id=verify-202611130310043e2a-3 user=verify-user type=search
+taskmanager-1    | 2026-11-13 03:11:00,816 WARN  /opt/pipeline/consumer/flink_job.py:300                      [] - [user-events] error recorded stage=validate code=INVALID_EVENT_TYPE detail=event_type: 'purchase' (허용: view, click, like, bookmark, share, search) 
+taskmanager-1    | [user-events] error recorded stage=validate code=INVALID_EVENT_TYPE detail=event_type: 'purchase' (허용: view, click, like, bookmark, share, search)
+taskmanager-1    | 2026-11-13 03:11:00,824 WARN  /opt/pipeline/consumer/flink_job.py:300                      [] - [user-events] error recorded stage=parse code=JSON_PARSE_ERROR detail=JSON 파싱 실패: Expecting property name enclosed in double quotes: line 1 column 2 (char 1) 
+taskmanager-1    | [user-events] error recorded stage=parse code=JSON_PARSE_ERROR detail=JSON 파싱 실패: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)

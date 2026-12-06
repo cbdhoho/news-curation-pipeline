@@ -1,0 +1,124 @@
+$ python -m unittest discover -s tests -v   (PostgreSQL 16 + pgvector 접속 상태)
+test_counters_and_invalid_item (test_collector.CollectorTests.test_counters_and_invalid_item) ... 항목 건너뜀 source=테스트 RSS item=4 reason=원문 URL 누락 또는 http(s) 형식 오류
+test_feed_failure_recorded (test_collector.CollectorTests.test_feed_failure_recorded) ... 수집원 처리 실패 source=테스트 RSS url=https://example.com/rss
+test_changed_content_updates_existing_row (test_db_sink.PgWriterTests.test_changed_content_updates_existing_row) ... ok
+test_completed_row_is_not_downgraded (test_db_sink.PgWriterTests.test_completed_row_is_not_downgraded) ... ok
+test_error_log_counts_repeats_instead_of_adding_rows (test_db_sink.PgWriterTests.test_error_log_counts_repeats_instead_of_adding_rows) ... ok
+test_event_is_stored_once_per_event_id (test_db_sink.PgWriterTests.test_event_is_stored_once_per_event_id) ... ok
+test_fallback_row_is_upgraded_without_touching_updated_at (test_db_sink.PgWriterTests.test_fallback_row_is_upgraded_without_touching_updated_at) ... ok
+test_insert_stores_all_processed_fields (test_db_sink.PgWriterTests.test_insert_stores_all_processed_fields) ... ok
+test_lookup_state_matches_stored_row (test_db_sink.PgWriterTests.test_lookup_state_matches_stored_row) ... ok
+test_older_version_arriving_late_is_ignored (test_db_sink.PgWriterTests.test_older_version_arriving_late_is_ignored) ... ok
+test_other_source_is_merged_into_same_row (test_db_sink.PgWriterTests.test_other_source_is_merged_into_same_row) ... ok
+test_reconnects_after_connection_loss (test_db_sink.PgWriterTests.test_reconnects_after_connection_loss) ... ok
+test_repeated_input_does_not_add_rows (test_db_sink.PgWriterTests.test_repeated_input_does_not_add_rows) ... ok
+test_replayed_message_is_not_counted_twice (test_db_sink.PgWriterTests.test_replayed_message_is_not_counted_twice) ... ok
+test_round1_row_gets_enriched_in_place (test_db_sink.PgWriterTests.test_round1_row_gets_enriched_in_place) ... ok
+test_schema_is_applied_once (test_db_sink.PgWriterTests.test_schema_is_applied_once) ... ok
+test_touch_returns_false_when_row_is_missing_or_different (test_db_sink.PgWriterTests.test_touch_returns_false_when_row_is_missing_or_different) ... ok
+test_value_rejected_by_database_becomes_sink_data_error (test_db_sink.PgWriterTests.test_value_rejected_by_database_becomes_sink_data_error) ... ok
+test_changed_content_updates (test_db_sink.PlanWriteTests.test_changed_content_updates) ... ok
+test_fallback_row_is_reenriched (test_db_sink.PlanWriteTests.test_fallback_row_is_reenriched) ... ok
+test_new_url_is_inserted (test_db_sink.PlanWriteTests.test_new_url_is_inserted) ... ok
+test_older_version_does_not_overwrite (test_db_sink.PlanWriteTests.test_older_version_does_not_overwrite) ... ok
+test_round1_row_without_hash_compares_text (test_db_sink.PlanWriteTests.test_round1_row_without_hash_compares_text) ... ok
+test_same_content_already_enriched_only_touches (test_db_sink.PlanWriteTests.test_same_content_already_enriched_only_touches) ... ok
+test_vector_literal (test_db_sink.PlanWriteTests.test_vector_literal) ... ok
+test_circuit_opens_after_consecutive_failures_then_recovers (test_enrich.EnricherTests.test_circuit_opens_after_consecutive_failures_then_recovers) ... 기본값으로 가공 url=https://example.com/a reason=chat: timeout | embedding: chat 실패로 건너뜀
+test_disabled_gms_uses_defaults_without_counting_attempts (test_enrich.EnricherTests.test_disabled_gms_uses_defaults_without_counting_attempts) ... ok
+test_embedding_dimension_mismatch_falls_back (test_enrich.EnricherTests.test_embedding_dimension_mismatch_falls_back) ... 기본값으로 가공 url=https://example.com/a reason=embedding: 임베딩 차원 불일치: 3 != 8
+test_gms_success (test_enrich.EnricherTests.test_gms_success) ... ok
+test_invalid_category_keeps_gms_embedding_but_marks_fallback (test_enrich.EnricherTests.test_invalid_category_keeps_gms_embedding_but_marks_fallback) ... 기본값으로 가공 url=https://example.com/a reason=chat: 분야 목록에 없는 category: '날씨'
+test_local_mode_ignores_key (test_enrich.EnricherTests.test_local_mode_ignores_key) ... ok
+test_outage_falls_back_and_skips_second_call (test_enrich.EnricherTests.test_outage_falls_back_and_skips_second_call) ... 기본값으로 가공 url=https://example.com/a reason=chat: HTTP 503 | embedding: chat 실패로 건너뜀
+test_default_category_when_nothing_matches (test_enrich.LocalFallbackTests.test_default_category_when_nothing_matches) ... ok
+test_english_words_match_on_word_boundary (test_enrich.LocalFallbackTests.test_english_words_match_on_word_boundary) ... ok
+test_hash_embedding_is_normalized_and_deterministic (test_enrich.LocalFallbackTests.test_hash_embedding_is_normalized_and_deterministic) ... ok
+test_hash_embedding_of_empty_text_is_valid (test_enrich.LocalFallbackTests.test_hash_embedding_of_empty_text_is_valid) ... ok
+test_hash_embedding_reflects_lexical_overlap (test_enrich.LocalFallbackTests.test_hash_embedding_reflects_lexical_overlap) ... ok
+test_keyword_dictionary_scores_title_and_body (test_enrich.LocalFallbackTests.test_keyword_dictionary_scores_title_and_body) ... ok
+test_keywords_empty_for_empty_text (test_enrich.LocalFallbackTests.test_keywords_empty_for_empty_text) ... ok
+test_keywords_prefer_title_words_and_skip_stopwords (test_enrich.LocalFallbackTests.test_keywords_prefer_title_words_and_skip_stopwords) ... ok
+test_source_category_is_mapped_first (test_enrich.LocalFallbackTests.test_source_category_is_mapped_first) ... ok
+test_category_must_be_in_service_list (test_enrich.ResponseNormalizationTests.test_category_must_be_in_service_list) ... ok
+test_keywords_are_cleaned_deduplicated_and_limited (test_enrich.ResponseNormalizationTests.test_keywords_are_cleaned_deduplicated_and_limited) ... ok
+test_article_is_required_for_other_types (test_events.EventValidationTests.test_article_is_required_for_other_types) ... ok
+test_invalid_values (test_events.EventValidationTests.test_invalid_values) ... ok
+test_missing_properties_defaults_to_empty_object (test_events.EventValidationTests.test_missing_properties_defaults_to_empty_object) ... ok
+test_search_event_may_omit_article (test_events.EventValidationTests.test_search_event_may_omit_article) ... ok
+test_structure_is_checked_with_event_fields (test_events.EventValidationTests.test_structure_is_checked_with_event_fields) ... ok
+test_valid_event_is_normalized (test_events.EventValidationTests.test_valid_event_is_normalized) ... ok
+test_same_payload_has_same_hash_and_is_truncated (test_flink_state.ErrorRecordTests.test_same_payload_has_same_hash_and_is_truncated) ... ok
+test_broken_json_is_separated (test_flink_state.ParseTests.test_broken_json_is_separated) ... ok
+test_empty_message (test_flink_state.ParseTests.test_empty_message) ... ok
+test_missing_required_keys_are_listed (test_flink_state.ParseTests.test_missing_required_keys_are_listed) ... ok
+test_non_object_json (test_flink_state.ParseTests.test_non_object_json) ... ok
+test_non_standard_constants_rejected (test_flink_state.ParseTests.test_non_standard_constants_rejected) ... ok
+test_null_published_at_key_is_still_required (test_flink_state.ParseTests.test_null_published_at_key_is_still_required) ... ok
+test_unsupported_schema_version (test_flink_state.ParseTests.test_unsupported_schema_version) ... ok
+test_valid_message_is_parsed (test_flink_state.ParseTests.test_valid_message_is_parsed) ... ok
+test_attempt_counter_restarts_for_new_content (test_flink_state.StateTests.test_attempt_counter_restarts_for_new_content) ... ok
+test_changed_content (test_flink_state.StateTests.test_changed_content) ... ok
+test_fallback_is_retried_until_limit (test_flink_state.StateTests.test_fallback_is_retried_until_limit) ... ok
+test_fallback_not_retried_when_gms_disabled (test_flink_state.StateTests.test_fallback_not_retried_when_gms_disabled) ... ok
+test_first_sight_is_new (test_flink_state.StateTests.test_first_sight_is_new) ... ok
+test_latest_seen_time_only_moves_forward (test_flink_state.StateTests.test_latest_seen_time_only_moves_forward) ... ok
+test_older_version_arriving_late_is_stale (test_flink_state.StateTests.test_older_version_arriving_late_is_stale) ... ok
+test_same_content_already_enriched_is_unchanged (test_flink_state.StateTests.test_same_content_already_enriched_is_unchanged) ... ok
+test_state_round_trip_and_corruption (test_flink_state.StateTests.test_state_round_trip_and_corruption) ... ok
+test_iso_variants (test_flink_state.TimeTests.test_iso_variants) ... ok
+test_all_problems_are_reported_together (test_flink_state.ValidateTests.test_all_problems_are_reported_together) ... ok
+test_article_id_format_and_consistency (test_flink_state.ValidateTests.test_article_id_format_and_consistency) ... ok
+test_boilerplate_is_removed_from_content (test_flink_state.ValidateTests.test_boilerplate_is_removed_from_content) ... ok
+test_content_hash_ignores_collection_time_and_source (test_flink_state.ValidateTests.test_content_hash_ignores_collection_time_and_source) ... ok
+test_invalid_url (test_flink_state.ValidateTests.test_invalid_url) ... ok
+test_less_than_sign_in_text_is_kept (test_flink_state.ValidateTests.test_less_than_sign_in_text_is_kept) ... ok
+test_missing_and_empty_values (test_flink_state.ValidateTests.test_missing_and_empty_values) ... ok
+test_optional_fields_get_defaults (test_flink_state.ValidateTests.test_optional_fields_get_defaults) ... ok
+test_published_at_null_is_allowed (test_flink_state.ValidateTests.test_published_at_null_is_allowed) ... ok
+test_published_far_in_future_rejected (test_flink_state.ValidateTests.test_published_far_in_future_rejected) ... ok
+test_script_and_control_characters_removed (test_flink_state.ValidateTests.test_script_and_control_characters_removed) ... ok
+test_time_format_is_checked (test_flink_state.ValidateTests.test_time_format_is_checked) ... ok
+test_valid_article_is_normalized (test_flink_state.ValidateTests.test_valid_article_is_normalized) ... ok
+test_invalid_answers (test_gms.ExtractJsonTests.test_invalid_answers) ... ok
+test_plain_fenced_and_wrapped_answers (test_gms.ExtractJsonTests.test_plain_fenced_and_wrapped_answers) ... ok
+test_chat_returns_json_object_and_sends_expected_request (test_gms.GmsClientTests.test_chat_returns_json_object_and_sends_expected_request) ... ok
+test_client_errors_are_not_retried (test_gms.GmsClientTests.test_client_errors_are_not_retried) ... ok
+test_embedding (test_gms.GmsClientTests.test_embedding) ... ok
+test_extra_chat_parameters_are_sent (test_gms.GmsClientTests.test_extra_chat_parameters_are_sent) ... ok
+test_falls_back_when_model_rejects_response_format (test_gms.GmsClientTests.test_falls_back_when_model_rejects_response_format) ... 모델이 response_format을 지원하지 않아 일반 모드로 다시 호출합니다
+test_gives_up_after_max_retries (test_gms.GmsClientTests.test_gives_up_after_max_retries) ... GMS 재시도 1/2 (1초 후) path=embeddings reason=HTTP 429 {"error": {"message": "injected failure 429"}}
+test_non_json_model_answer_is_an_error (test_gms.GmsClientTests.test_non_json_model_answer_is_an_error) ... ok
+test_retries_temporary_failure_with_backoff (test_gms.GmsClientTests.test_retries_temporary_failure_with_backoff) ... GMS 재시도 1/2 (1초 후) path=embeddings reason=HTTP 503 {"error": {"message": "injected failure 503"}}
+test_unreachable_server_is_retryable (test_gms.GmsClientTests.test_unreachable_server_is_retryable) ... GMS 재시도 1/1 (1초 후) path=embeddings reason=네트워크 오류: URLError: <urlopen error [Errno 111] Connection refused>
+test_same_seed_reproduces_events (test_kafka_producer.EventProducerTests.test_same_seed_reproduces_events) ... ok
+test_simulated_events_pass_consumer_validation (test_kafka_producer.EventProducerTests.test_simulated_events_pass_consumer_validation) ... ok
+test_common_json_fields_and_time_format (test_kafka_producer.MessageTests.test_common_json_fields_and_time_format) ... ok
+test_contract_violation_is_caught_before_sending (test_kafka_producer.MessageTests.test_contract_violation_is_caught_before_sending) ... ok
+test_key_and_value_encoding (test_kafka_producer.MessageTests.test_key_and_value_encoding) ... ok
+test_missing_publish_time_and_category_become_null (test_kafka_producer.MessageTests.test_missing_publish_time_and_category_become_null) ... ok
+test_naive_datetime_is_treated_as_utc (test_kafka_producer.MessageTests.test_naive_datetime_is_treated_as_utc) ... ok
+test_producer_output_passes_consumer_validation (test_kafka_producer.MessageTests.test_producer_output_passes_consumer_validation) ... ok
+test_broker_failures_are_counted (test_kafka_producer.PublishTests.test_broker_failures_are_counted) ... 항목 건너뜀 source=테스트 RSS item=4 reason=원문 URL 누락 또는 http(s) 형식 오류
+test_dry_run_sink_writes_json_lines (test_kafka_producer.PublishTests.test_dry_run_sink_writes_json_lines) ... 항목 건너뜀 source=테스트 RSS item=4 reason=원문 URL 누락 또는 http(s) 형식 오류
+test_every_sent_message_passes_consumer_validation (test_kafka_producer.PublishTests.test_every_sent_message_passes_consumer_validation) ... 항목 건너뜀 source=테스트 RSS item=4 reason=원문 URL 누락 또는 http(s) 형식 오류
+test_feed_failure_is_reported (test_kafka_producer.PublishTests.test_feed_failure_is_reported) ... 수집원 처리 실패 source=테스트 RSS url=https://example.com/rss
+test_feed_is_sent_with_counters (test_kafka_producer.PublishTests.test_feed_is_sent_with_counters) ... 항목 건너뜀 source=테스트 RSS item=4 reason=원문 URL 누락 또는 http(s) 형식 오류
+test_output_file_sink_appends (test_kafka_producer.PublishTests.test_output_file_sink_appends) ... 항목 건너뜀 source=테스트 RSS item=4 reason=원문 URL 누락 또는 http(s) 형식 오류
+test_raw_file_is_sent_unchanged (test_kafka_producer.PublishTests.test_raw_file_is_sent_unchanged) ... ok
+test_atom_supported (test_rss.RSSNormalizationTests.test_atom_supported) ... ok
+test_datetime_converted_to_utc (test_rss.RSSNormalizationTests.test_datetime_converted_to_utc) ... 날짜 해석 불가 (NULL 저장): 'not a date'
+test_doubly_escaped_html_removed (test_rss.RSSNormalizationTests.test_doubly_escaped_html_removed) ... ok
+test_feed_has_items (test_rss.RSSNormalizationTests.test_feed_has_items) ... ok
+test_html_removed_and_entities (test_rss.RSSNormalizationTests.test_html_removed_and_entities) ... ok
+test_invalid_item_skipped (test_rss.RSSNormalizationTests.test_invalid_item_skipped) ... ok
+test_malformed_xml_rejected (test_rss.RSSNormalizationTests.test_malformed_xml_rejected) ... ok
+test_missing_date_author_category_policy (test_rss.RSSNormalizationTests.test_missing_date_author_category_policy) ... ok
+test_missing_url_rejected (test_rss.RSSNormalizationTests.test_missing_url_rejected) ... ok
+test_source_count_at_least_two (test_rss.RSSNormalizationTests.test_source_count_at_least_two) ... ok
+test_tracking_params_removed_and_query_kept (test_rss.RSSNormalizationTests.test_tracking_params_removed_and_query_kept) ... ok
+test_another_source_keeps_single_article_both_sources (test_storage.StorageTests.test_another_source_keeps_single_article_both_sources) ... ok
+test_modified_input_updates_existing_row (test_storage.StorageTests.test_modified_input_updates_existing_row) ... ok
+test_same_input_does_not_create_rows (test_storage.StorageTests.test_same_input_does_not_create_rows) ... ok
+Ran 121 tests in 1.039s
+OK

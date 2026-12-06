@@ -1,0 +1,11 @@
+$ C:\Users\user\AppData\Local\Programs\Python\Python312\python.exe -m pip install -r requirements.txt
+exit=0
+Collecting psycopg2-binary==2.9.10 (from -r requirements.txt (line 2))
+  Downloading psycopg2_binary-2.9.10-cp312-cp312-win_amd64.whl.metadata (5.0 kB)
+Downloading psycopg2_binary-2.9.10-cp312-cp312-win_amd64.whl (1.2 MB)
+   ---------------------------------------- 1.2/1.2 MB 11.4 MB/s  0:00:00
+Installing collected packages: psycopg2-binary
+Successfully installed psycopg2-binary-2.9.10
+
+[notice] A new release of pip is available: 26.2.1 -> 26.3
+[notice] To update, run: python.exe -m pip install --upgrade pip

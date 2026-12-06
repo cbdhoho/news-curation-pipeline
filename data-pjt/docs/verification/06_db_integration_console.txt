@@ -1,0 +1,16 @@
+$ C:\Users\user\AppData\Local\Programs\Python\Python312\python.exe -m producer.integration_check --output docs/verification/06_db_integration.json
+exit=0
+{
+  "test_url": "https://example.com/integration-check/262bd0d7-2249-403b-b40e-59160883e527",
+  "checked_at": "2026-11-06T04:34:44.117869+00:00",
+  "checks": {
+    "first_insert": true,
+    "repeat_unchanged": true,
+    "changed_article_updated": true,
+    "another_source_merged": true,
+    "duplicate_count_stays_one": true,
+    "content_is_latest": true,
+    "seen_count_increments": true
+  },
+  "result": "PASS"
+}

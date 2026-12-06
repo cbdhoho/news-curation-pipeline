@@ -1,0 +1,13 @@
+# 이미지 빌드 컨텍스트에서 제외: 비밀값, 실행 산출물, 문서
+.env
+.env.*
+!.env.example
+.git
+.venv/
+**/__pycache__/
+**/*.pyc
+logs/
+artifacts/
+batch/logs/
+batch/output/
+docs/

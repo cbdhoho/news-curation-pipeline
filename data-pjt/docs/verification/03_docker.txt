@@ -1,0 +1,243 @@
+$ docker compose -f docker-compose-postgres.yml up -d postgres
+exit=0
+ Image pgvector/pgvector:pg16 Pulling 
+ a05d3c04a0b3 Pulling fs layer 0B
+ 0562cc31bd02 Pulling fs layer 0B
+ 43e465beccff Pulling fs layer 0B
+ 3c5439d0ae62 Pulling fs layer 0B
+ 3525f5dd20e9 Pulling fs layer 0B
+ 7f0980702fb2 Pulling fs layer 0B
+ 32b3865c6b95 Pulling fs layer 0B
+ 21d3e9954fa8 Pulling fs layer 0B
+ 9275373a97ca Pulling fs layer 0B
+ a5e7b10af5f7 Pulling fs layer 0B
+ c7c711084a8d Pulling fs layer 0B
+ 02bf8ce38b0f Pulling fs layer 0B
+ 21e72f5ffc9d Pulling fs layer 0B
+ 9772f80909b9 Pulling fs layer 0B
+ be40935ea959 Pulling fs layer 0B
+ e6890567383a Pulling fs layer 0B
+ 43e465beccff Download complete 0B
+ 21d3e9954fa8 Download complete 0B
+ 0562cc31bd02 Download complete 0B
+ 3c5439d0ae62 Downloading 2.097MB
+ 32b3865c6b95 Downloading 1.168kB
+ 3525f5dd20e9 Download complete 0B
+ 7f0980702fb2 Downloading 186B
+ a05d3c04a0b3 Downloading 2.097MB
+ 21e72f5ffc9d Downloading 116B
+ 9275373a97ca Download complete 0B
+ a05d3c04a0b3 Downloading 4.534MB
+ 3c5439d0ae62 Downloading 3.146MB
+ 32b3865c6b95 Download complete 0B
+ c7c711084a8d Downloading 1.049MB
+ 7f0980702fb2 Download complete 0B
+ be40935ea959 Downloading 1.049MB
+ a5e7b10af5f7 Downloading 1.049MB
+ e6890567383a Downloading 132.9kB
+ a05d3c04a0b3 Downloading 4.534MB
+ 3c5439d0ae62 Downloading 4.194MB
+ c7c711084a8d Downloading 2.097MB
+ 3c5439d0ae62 Downloading 6.291MB
+ c7c711084a8d Downloading 4.194MB
+ be40935ea959 Downloading 1.25MB
+ 02bf8ce38b0f Downloading 1.196MB
+ a5e7b10af5f7 Downloading 2.097MB
+ 9772f80909b9 Downloading 941.4kB
+ 21e72f5ffc9d Download complete 0B
+ e6890567383a Downloading 132.9kB
+ a05d3c04a0b3 Download complete 0B
+ 3c5439d0ae62 Downloading 8.389MB
+ c7c711084a8d Downloading 6.291MB
+ be40935ea959 Download complete 0B
+ 02bf8ce38b0f Download complete 0B
+ a5e7b10af5f7 Downloading 4.194MB
+ 9772f80909b9 Download complete 0B
+ e6890567383a Download complete 0B
+ 3c5439d0ae62 Downloading 11.53MB
+ c7c711084a8d Downloading 8.066MB
+ a5e7b10af5f7 Downloading 6.291MB
+ c7c711084a8d Download complete 0B
+ a5e7b10af5f7 Downloading 9.437MB
+ 3c5439d0ae62 Downloading 13.63MB
+ 3c5439d0ae62 Downloading 15.73MB
+ a5e7b10af5f7 Downloading 10.49MB
+ a5e7b10af5f7 Downloading 13.63MB
+ 3c5439d0ae62 Downloading 17.83MB
+ a5e7b10af5f7 Downloading 14.68MB
+ 3c5439d0ae62 Downloading 19.92MB
+ 3c5439d0ae62 Downloading 22.02MB
+ a5e7b10af5f7 Downloading 17.83MB
+ 3c5439d0ae62 Downloading 25.17MB
+ a5e7b10af5f7 Downloading 20.97MB
+ a5e7b10af5f7 Downloading 23.07MB
+ 3c5439d0ae62 Downloading 28.25MB
+ 3c5439d0ae62 Downloading 28.25MB
+ a5e7b10af5f7 Downloading 24.12MB
+ a5e7b10af5f7 Downloading 25.17MB
+ 83a4bf69f69f Downloading 2.038kB
+ 3c5439d0ae62 Downloading 28.25MB
+ a5e7b10af5f7 Downloading 25.17MB
+ 83a4bf69f69f Downloading 2.038kB
+ 3c5439d0ae62 Downloading 28.25MB
+ a5e7b10af5f7 Downloading 26.21MB
+ 83a4bf69f69f Downloading 2.038kB
+ 3c5439d0ae62 Downloading 28.25MB
+ a5e7b10af5f7 Downloading 28.31MB
+ 83a4bf69f69f Download complete 0B
+ 3c5439d0ae62 Download complete 0B
+ 3c5439d0ae62 Extracting 1B
+ a5e7b10af5f7 Downloading 29.36MB
+ 3c5439d0ae62 Extracting 1B
+ a5e7b10af5f7 Downloading 30.41MB
+ 3c5439d0ae62 Extracting 1B
+ a5e7b10af5f7 Downloading 31.46MB
+ 3c5439d0ae62 Extracting 1B
+ a5e7b10af5f7 Downloading 33.55MB
+ 3c5439d0ae62 Extracting 1B
+ a5e7b10af5f7 Downloading 34.6MB
+ 3c5439d0ae62 Extracting 1B
+ a5e7b10af5f7 Downloading 36.7MB
+ 3c5439d0ae62 Extracting 1B
+ a5e7b10af5f7 Downloading 37.75MB
+ 3c5439d0ae62 Extracting 1B
+ a5e7b10af5f7 Downloading 38.8MB
+ 3c5439d0ae62 Extracting 1B
+ a5e7b10af5f7 Downloading 39.85MB
+ 32b3865c6b95 Pull complete 0B
+ 3c5439d0ae62 Pull complete 0B
+ a5e7b10af5f7 Downloading 41.94MB
+ a05d3c04a0b3 Extracting 1B
+ a5e7b10af5f7 Downloading 42.99MB
+ a05d3c04a0b3 Pull complete 0B
+ be40935ea959 Pull complete 0B
+ a5e7b10af5f7 Downloading 44.04MB
+ c7c711084a8d Extracting 1B
+ a5e7b10af5f7 Downloading 45.09MB
+ a5e7b10af5f7 Downloading 47.19MB
+ 02bf8ce38b0f Pull complete 0B
+ c7c711084a8d Pull complete 0B
+ a5e7b10af5f7 Downloading 48.23MB
+ 0562cc31bd02 Pull complete 0B
+ 21e72f5ffc9d Pull complete 0B
+ a5e7b10af5f7 Downloading 49.28MB
+ a5e7b10af5f7 Downloading 51.38MB
+ a5e7b10af5f7 Downloading 52.43MB
+ a5e7b10af5f7 Downloading 53.48MB
+ a5e7b10af5f7 Downloading 54.53MB
+ a5e7b10af5f7 Downloading 56.62MB
+ a5e7b10af5f7 Downloading 57.67MB
+ a5e7b10af5f7 Downloading 58.72MB
+ a5e7b10af5f7 Downloading 59.77MB
+ a5e7b10af5f7 Downloading 61.87MB
+ a5e7b10af5f7 Downloading 62.91MB
+ a5e7b10af5f7 Downloading 63.96MB
+ a5e7b10af5f7 Downloading 65.01MB
+ a5e7b10af5f7 Downloading 67.11MB
+ a5e7b10af5f7 Downloading 68.16MB
+ a5e7b10af5f7 Downloading 69.21MB
+ a5e7b10af5f7 Downloading 70.25MB
+ a5e7b10af5f7 Downloading 71.3MB
+ a5e7b10af5f7 Downloading 73.4MB
+ a5e7b10af5f7 Downloading 74.45MB
+ a5e7b10af5f7 Downloading 75.5MB
+ a5e7b10af5f7 Downloading 77.59MB
+ a5e7b10af5f7 Downloading 78.64MB
+ a5e7b10af5f7 Downloading 79.69MB
+ a5e7b10af5f7 Downloading 81.79MB
+ a5e7b10af5f7 Downloading 82.84MB
+ a5e7b10af5f7 Downloading 84.93MB
+ a5e7b10af5f7 Downloading 87.03MB
+ a5e7b10af5f7 Downloading 88.08MB
+ a5e7b10af5f7 Downloading 89.13MB
+ a5e7b10af5f7 Downloading 90.18MB
+ a5e7b10af5f7 Downloading 92.27MB
+ a5e7b10af5f7 Downloading 93.32MB
+ a5e7b10af5f7 Downloading 94.37MB
+ a5e7b10af5f7 Downloading 95.42MB
+ a5e7b10af5f7 Downloading 97.52MB
+ a5e7b10af5f7 Downloading 98.57MB
+ a5e7b10af5f7 Downloading 99.61MB
+ a5e7b10af5f7 Downloading 101.7MB
+ a5e7b10af5f7 Downloading 102.8MB
+ a5e7b10af5f7 Downloading 103.8MB
+ a5e7b10af5f7 Downloading 104.9MB
+ a5e7b10af5f7 Downloading 107MB
+ a5e7b10af5f7 Downloading 108MB
+ a5e7b10af5f7 Downloading 109.1MB
+ a5e7b10af5f7 Downloading 110.1MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Downloading 111.8MB
+ a5e7b10af5f7 Download complete 0B
+ a5e7b10af5f7 Extracting 1B
+ a5e7b10af5f7 Extracting 1B
+ a5e7b10af5f7 Extracting 1B
+ a5e7b10af5f7 Extracting 1B
+ a5e7b10af5f7 Extracting 1B
+ a5e7b10af5f7 Extracting 1B
+ a5e7b10af5f7 Extracting 1B
+ a5e7b10af5f7 Extracting 1B
+ a5e7b10af5f7 Extracting 1B
+ a5e7b10af5f7 Extracting 1B
+ a5e7b10af5f7 Extracting 1B
+ a5e7b10af5f7 Extracting 2B
+ a5e7b10af5f7 Extracting 2B
+ a5e7b10af5f7 Extracting 2B
+ a5e7b10af5f7 Extracting 2B
+ a5e7b10af5f7 Pull complete 0B
+ 9275373a97ca Pull complete 0B
+ 21d3e9954fa8 Pull complete 0B
+ 43e465beccff Extracting 1B
+ 43e465beccff Pull complete 0B
+ 3525f5dd20e9 Pull complete 0B
+ 7f0980702fb2 Pull complete 0B
+ 9772f80909b9 Extracting 1B
+ e6890567383a Pull complete 0B
+ 9772f80909b9 Pull complete 0B
+ Image pgvector/pgvector:pg16 Pulled 
+ Network data-pjt_default Creating 
+ Network data-pjt_default Created 
+ Volume data-pjt_postgres_data Creating 
+ Volume data-pjt_postgres_data Created 
+ Container data-pjt-postgres-1 Creating 
+ Container data-pjt-postgres-1 Created 
+ Container data-pjt-postgres-1 Starting 
+ Container data-pjt-postgres-1 Started

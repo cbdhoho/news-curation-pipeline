@@ -1,0 +1,17 @@
+# 로컬 가짜 GMS 서버(tests/fake_gms.py)를 붙여 실제 HTTP 호출 경로를 실행했다. 실제 모델이 아니므로 분류 내용은 의미가 없다.
+# 확인하려는 것: 기본값으로 저장돼 있던 기사가 같은 URL 재유입 시 GMS 결과로 교체되는지(fallback → gms).
+$ GMS_API_KEY=test GMS_BASE_URL=http://127.0.0.1:18080/v1 python -m consumer.flink_job --pipeline news --input-file tests/fixtures/sample_messages.jsonl
+[news-articles] stale action=stale url=https://example.com/stream/1
+[news-articles] reenriched action=retry category=정치 status=gms keywords=["가짜키워드", "fake-keyword"] url=https://example.com/stream/2
+[news-articles] reenriched action=retry category=정치 status=gms keywords=["가짜키워드", "fake-keyword"] url=https://example.com/stream/3
+[news-articles] stale action=stale url=https://example.com/stream/1
+[news-articles] reenriched action=retry category=IT·과학 status=gms keywords=["가짜키워드", "fake-keyword"] url=https://example.com/stream/1
+# 가짜 GMS가 받은 요청 수: {"total": 6, "chat": 3, "embeddings": 3}
+
+# 한 번 더 실행: 가공이 끝난 기사는 GMS를 다시 호출하지 않는다.
+[news-articles] stale action=stale url=https://example.com/stream/1
+[news-articles] unchanged action=unchanged url=https://example.com/stream/2
+[news-articles] unchanged action=unchanged url=https://example.com/stream/3
+[news-articles] stale action=stale url=https://example.com/stream/1
+[news-articles] unchanged action=unchanged url=https://example.com/stream/1
+# 가짜 GMS가 받은 요청 수 (변화 없음): {"total": 6, "chat": 3, "embeddings": 3}
